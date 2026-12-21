@@ -1,19 +1,23 @@
-# budhasushant.com.np · Portfolio v8
+# budhasushant.com.np · Portfolio v9 "Night summit"
 
 Personal portfolio for **Sushant Budha Chhetri**, cybersecurity student (BSc IT in Cyber Security, APU / APIIT).
 Plain HTML, CSS and JavaScript. No framework, no build step, no tracking.
 
-The design is an expedition map: snow-white paper, navy type, contour lines and crimson pennants
-(the shape of Nepal's flag). The hero map plants one numbered flag for each CTF certificate, joined by a
-route in date order. Type is Archivo (one family, wide for headings); IBM Plex Mono is used only in the
-terminal and for credential IDs.
+The design is a night sky over the Himalaya in the colours of Nepal's flag: deep blue, crimson and white.
+The hero is a live 3D mountain range drawn as glowing points on a `<canvas>`, swept by a crimson security
+"scan" beam. One numbered pennant flag stands on a summit for each CTF certificate, joined by a route in
+date order. The name is set in Anybody, a variable font whose letters widen near the mouse pointer.
+Body text is Instrument Sans; JetBrains Mono is used in the terminal and for credential IDs.
+
+Everything moving respects "reduce motion": the mountains are drawn once, nothing slides in, and the
+Journey section scrolls sideways by itself instead of being pinned.
 
 ## Files
 
 ```
-index.html                 The whole page (the hero map SVG is inside it)
+index.html                 The whole page
 assets/css/style.css       Styles
-assets/js/main.js          CERTIFICATES list (top of file), terminal, filters, clock, menu
+assets/js/main.js          CERTIFICATES list (top of file), 3D mountains, terminal, filters, clock, menu
 assets/certs/              Certificate images (JPG, newest first via the "issued" date)
 cv/                        Your resume PDF (the Resume buttons download it)
 favicon.svg, og-image.jpg  Tab icon and social share preview (1200×630)
@@ -53,14 +57,17 @@ CNAME                      Custom domain for GitHub Pages (www.budhasushant.com.
 - The counter ("11 certificates and 1 event") updates by itself.
 - Then change the `?v=` date on the CSS and JS links (see "Other edits").
 
-### CTF certificates and the hero map
+### CTF certificates and the mountain flags
 
-The map in the hero has 4 flags, one per CTF certificate, numbered oldest first. Each CTF card says
-"Flag N on the map", worked out from the dates. A fifth CTF certificate still shows up in the
-certificate list, but gets no flag label until a fifth flag is drawn on the map. To add one, copy a
-`<g class="flag f4" …>` line inside `<svg class="topo">` in `index.html`, change its `translate(x y)`
-position, number and class (`f5`), extend the route path (`d="M262 915 L…"`, in both places) to the
-new position, and add a row to the map key list (`<ol class="key-list">`) underneath.
+The mountains in the hero carry 4 flags, one per CTF certificate, numbered oldest first. Each CTF card
+shows "Flag N", worked out from the dates. A fifth CTF certificate still shows up in the certificate
+list, but gets no flag until a fifth summit is added. To add one, in `assets/js/main.js`:
+
+1. Add a summit to `const PEAKS = [ … ]` as `[x, z, height]`, for example `[1.7, 3.8, 1.3]`
+   (x is left/right, z is distance, height about 0.6 to 1.4). The route joins the summits in list order.
+2. Change `const MAP_FLAGS = 4;` to `5`.
+3. In `index.html`, add a row to the flag list (`<ol class="flags-list">`) in the hero, with
+   `data-cert="…"` set to the certificate image's file name without `.jpg`.
 
 ## Hosting (GitHub Pages + Cloudflare)
 
@@ -78,15 +85,19 @@ The site is published by GitHub Pages from the `main` branch, with Cloudflare in
 ## Other edits
 
 - **After changing `main.js` or `style.css`** (adding a certificate, for example), change the version in
-  `?v=2026-12-21.2` on their two links in `index.html` and on the stylesheet link in `404.html`
+  `?v=2026-12-21.3` on their two links in `index.html` and on the stylesheet link in `404.html`
   (e.g. to today's date). Cloudflare tells browsers to keep these files for 4 hours, so without a new
   `?v=` visitors keep seeing the old version.
 - **Resume:** replace `cv/Sushant-Budha-Chhetri-CV.pdf` (keep the file name).
-- **New role:** copy a `<details>` block in the EXPERIENCE section (`<div class="roles">`); set
+- **New role:** copy a `<details class="role">` block in the EXPERIENCE section (`<div class="roles">`); set
   `data-start` / `data-end` (`present` works). Dates and durations are filled in automatically.
 - **New journey step:** copy an `<li>` inside a year's `<ul>` in the JOURNEY section, or a whole
-  `<li class="stage">` for a new year. Move `class="stage now"` to the newest year.
-- **New project:** copy an `<article class="project" data-cat="security|web|design">` block in WORK.
+  `<li class="yr">` card for a new year (before the dashed "Next" card). Move `yr-now` to the newest year.
+  The sideways scroll adapts to the number of cards by itself.
+- **New project:** copy an `<article class="proj" data-cat="security|web|design" data-tilt>` block in WORK.
+  Its picture at the top is a small HTML drawing inside `<div class="art …">`; copy one from another project.
+- **Numbers under the hero** ("CTFs in 2026", roles): edit the `data-count` values in the `.stats` list.
+  The certificate count and years of experience are filled in automatically.
 - **Terminal answers:** edit the `C = { ... }` commands in `assets/js/main.js` (e.g. `whoami`, `projects`, `nisc`).
 - **No inline styles:** the Content Security Policy blocks `style="…"` attributes and `<style>` tags,
   so put all styling in `assets/css/style.css`.
