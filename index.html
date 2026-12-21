@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
   <meta charset="utf-8">
@@ -12,8 +12,8 @@
   <meta name="author" content="Sushant Budha Chhetri">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://www.budhasushant.com.np/">
-  <meta name="theme-color" content="#060A18">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07080F">
+  <meta name="color-scheme" content="dark light">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="Sushant Budha Chhetri">
@@ -31,11 +31,13 @@
   <meta name="twitter:description"
     content="Cybersecurity student in Kathmandu, Nepal. CTF player, President of the LBEF Entrepreneur Club and Student Ambassador at BugV.">
   <meta name="twitter:image" content="https://www.budhasushant.com.np/og-image.jpg">
+  <!-- sets dark or light mode before the page is drawn -->
+  <script src="assets/js/theme.js?v=2026-12-21.4"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Instrument+Sans:wdth,wght@75..100,400..700&family=JetBrains+Mono:wght@400;600&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=2026-12-21.3">
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css?v=2026-12-21.4">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -79,221 +81,236 @@
     <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 4h3.5l1.5 4-2 1.3a10 10 0 0 0 4.7 4.7L14 12l4 1.5V17a2 2 0 0 1-2 2A13 13 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M6 13l6 6 6-6"/></symbol>
-    <symbol id="i-pennant" viewBox="0 0 30 50"><path d="M3 48V2l24 17H12l15 19H3z"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></g></symbol>
     <symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
     <symbol id="i-pen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/><circle cx="11" cy="11" r="2"/></g></symbol>
     <symbol id="i-flag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></g></symbol>
     <symbol id="i-terminal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9l3 3-3 3M12 15h5"/></g></symbol>
     <symbol id="i-people" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></g></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 20h8"/></g></symbol>
   </svg>
 
   <a class="skip" href="#main">Skip to content</a>
-  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+  <!-- soft glow behind the glass -->
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
 
   <header class="top" id="topBar">
-    <a class="brand" href="#top" aria-label="Sushant Budha Chhetri, back to top">
-      <svg class="pennant" aria-hidden="true"><use href="#i-pennant" /></svg>
-      <span>Sushant<b>.</b></span>
-    </a>
-    <nav class="nav" id="nav" aria-label="Main">
-      <a href="#about">About</a>
-      <a href="#journey">Journey</a>
-      <a href="#work">Work</a>
-      <a href="#skills">Skills</a>
-      <a href="#certificates">Certificates</a>
-      <a href="#terminal">Terminal</a>
-      <a href="#contact">Contact</a>
-      <a class="nav-cv" href="cv/Sushant-Budha-Chhetri-CV.pdf" download>Download resume</a>
-    </nav>
-    <a class="btn btn-hot btn-sm resume" href="cv/Sushant-Budha-Chhetri-CV.pdf" download>Resume</a>
-    <button class="menu" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
-      <span></span><span></span>
-    </button>
+    <div class="pill">
+      <a class="brand" href="#top" aria-label="Sushant Budha Chhetri, back to top"><span class="av">SB</span><span class="brand-name">Sushant</span></a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#journey">Journey</a>
+        <a href="#work">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#terminal">Terminal</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cv" href="cv/Sushant-Budha-Chhetri-CV.pdf" download>Download resume</a>
+      </nav>
+      <button class="theme" id="themeBtn" type="button" aria-label="Switch to light mode" aria-pressed="false">
+        <svg class="ic-sun" aria-hidden="true"><use href="#i-sun" /></svg>
+        <svg class="ic-moon" aria-hidden="true"><use href="#i-moon" /></svg>
+      </button>
+      <a class="btn btn-solid btn-sm resume" href="cv/Sushant-Budha-Chhetri-CV.pdf" download>Resume</a>
+      <button class="menu" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span>
+      </button>
+    </div>
   </header>
 
   <main id="main">
-    <!-- ===== HERO: a scanned 3D Himalaya with a flag for each CTF ===== -->
+    <!-- ===== HERO ===== -->
     <section class="hero" id="top" aria-labelledby="heroName">
-      <canvas id="terrain" aria-hidden="true"></canvas>
-      <div class="hero-shade" aria-hidden="true"></div>
-      <div class="hero-in">
-        <p class="status"><span class="pulse" aria-hidden="true"></span>Open to internships, Kathmandu, Nepal</p>
-        <h1 class="name" id="heroName" aria-label="Sushant Budha Chhetri">
-          <span class="nl nl-1" aria-hidden="true">Sushant</span>
-          <span class="nl nl-2" aria-hidden="true">Budha Chhetri</span>
-        </h1>
-        <p class="slogan">Learning to secure the web, <span>one lab at a time.</span></p>
-        <p class="intro">My approach is simple, honest and growth-focused: learning continuously, improving with every
-          project, and delivering work that feels authentic, professional and useful. I aim to grow as a creative
-          professional while helping others grow their brand with clarity, consistency and confidence.</p>
-        <div class="cta">
-          <a class="btn btn-hot" href="cv/Sushant-Budha-Chhetri-CV.pdf" download>Download resume</a>
-          <a class="btn btn-glass" href="#contact">Get in touch</a>
+      <p class="status rise"><span class="pulse" aria-hidden="true"></span>Open to internships, Kathmandu, Nepal</p>
+      <h1 class="name rise" id="heroName">Sushant Budha Chhetri</h1>
+      <p class="slogan rise">Cybersecurity student learning to secure the web, one lab at a time.</p>
+      <p class="intro rise">My approach is simple, honest and growth-focused: learning continuously, improving with every
+        project, and delivering work that feels authentic, professional and useful. I aim to grow as a creative
+        professional while helping others grow their brand with clarity, consistency and confidence.</p>
+      <div class="cta rise">
+        <a class="btn btn-solid" href="cv/Sushant-Budha-Chhetri-CV.pdf" download><svg aria-hidden="true"><use href="#i-download" /></svg>Download resume</a>
+        <a class="btn btn-glass" href="#contact">Get in touch</a>
+      </div>
+      <ul class="soc rise" aria-label="Find me online">
+        <li><a href="https://www.linkedin.com/in/sushant-budha-chhetri-25a792282/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg><use href="#i-linkedin" /></svg></a></li>
+        <li><a href="https://www.instagram.com/sushant_budha10/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg><use href="#i-instagram" /></svg></a></li>
+        <li><a href="https://www.facebook.com/sushant.budha.chhetri.2025" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg><use href="#i-facebook" /></svg></a></li>
+        <li><a href="https://wa.me/9779826599812" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg><use href="#i-whatsapp" /></svg></a></li>
+        <li><a href="mailto:contact@budhasushant.com.np" aria-label="Email"><svg><use href="#i-mail" /></svg></a></li>
+      </ul>
+
+      <div class="hero-cards" aria-label="At a glance">
+        <a class="hc" href="#ctf" data-tilt>
+          <span class="hc-label">CTFs in 2026</span>
+          <span class="hc-num" data-count="4">4</span>
+          <span class="hc-text">First position at LBEF CTF, then CodexSec, Hackerverse and HackTheWeb</span>
+        </a>
+        <a class="hc" href="#certificates" data-tilt>
+          <span class="hc-label">Certificates</span>
+          <span class="hc-num" data-count="11" id="statCerts">11</span>
+          <span class="hc-text">Each one can be checked on Google Drive or the issuer's own site</span>
+        </a>
+        <a class="hc" href="#experience" data-tilt>
+          <span class="hc-label">Experience</span>
+          <span class="hc-num"><span data-count="4" id="statYrs">4</span>+ years</span>
+          <span class="hc-text">8 roles: club president, student ambassador, team lead and more</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== CTFs in 2026 ===== -->
+    <section class="sec ctf" id="ctf" aria-labelledby="ctfTitle">
+      <div class="wrap">
+        <div class="head rv">
+          <h2 class="h2" id="ctfTitle">Four capture-the-flag competitions in 2026</h2>
+          <p class="lead">From a first-place finish in May to web exploitation in December. Each one links to its certificate.</p>
         </div>
-        <ul class="soc" aria-label="Find me online">
-          <li><a href="https://www.linkedin.com/in/sushant-budha-chhetri-25a792282/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg><use href="#i-linkedin" /></svg></a></li>
-          <li><a href="https://www.instagram.com/sushant_budha10/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg><use href="#i-instagram" /></svg></a></li>
-          <li><a href="https://www.facebook.com/sushant.budha.chhetri.2025" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg><use href="#i-facebook" /></svg></a></li>
-          <li><a href="https://wa.me/9779826599812" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg><use href="#i-whatsapp" /></svg></a></li>
-          <li><a href="mailto:contact@budhasushant.com.np" aria-label="Email"><svg><use href="#i-mail" /></svg></a></li>
-        </ul>
-      </div>
-
-      <aside class="flags" aria-labelledby="flagsTitle">
-        <p class="flags-title" id="flagsTitle"><svg class="pennant" aria-hidden="true"><use href="#i-pennant" /></svg>CTF flags captured in 2026</p>
-        <ol class="flags-list">
-          <li><b>1</b><a href="#certificates" data-cert="lbef-ctf-2026-first-position">LBEF CTF Competition 2026<small>First position, May 2026</small></a></li>
-          <li><b>2</b><a href="#certificates" data-cert="codexsec-blackout-sector-ctf">BlackOut Sector CTF: Origin<small>CodexSec, Oct 2026</small></a></li>
-          <li><b>3</b><a href="#certificates" data-cert="hackerverse-ctf-ai-red-teaming">Hackerverse CTF: AI Red Teaming<small>EC-Council, Oct 2026</small></a></li>
-          <li><b>4</b><a href="#certificates" data-cert="hacktheweb-ctf-2026">HackTheWeb CTF 2026<small>Peshawar Pentesters, Dec 2026</small></a></li>
+        <ol class="ctf-list">
+          <li class="ctf-card win rv">
+            <p class="ctf-when"><time datetime="2026-05-29">May 2026</time></p>
+            <h3>LBEF CTF Competition 2026</h3>
+            <p class="ctf-by">LBEF Cyber Security Club</p>
+            <p class="badge"><svg aria-hidden="true"><use href="#i-trophy" /></svg>First position</p>
+            <a class="ctf-link" href="#certificates" data-cert="lbef-ctf-2026-first-position">View certificate<svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+          </li>
+          <li class="ctf-card rv">
+            <p class="ctf-when"><time datetime="2026-10-20">Oct 2026</time></p>
+            <h3>BlackOut Sector CTF: Origin</h3>
+            <p class="ctf-by">CodexSec</p>
+            <p class="badge">Qualified</p>
+            <a class="ctf-link" href="#certificates" data-cert="codexsec-blackout-sector-ctf">View certificate<svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+          </li>
+          <li class="ctf-card rv">
+            <p class="ctf-when"><time datetime="2026-10-27">Oct 2026</time></p>
+            <h3>Hackerverse CTF: AI Red Teaming</h3>
+            <p class="ctf-by">EC-Council, Hackerverse</p>
+            <p class="badge">Participant</p>
+            <a class="ctf-link" href="#certificates" data-cert="hackerverse-ctf-ai-red-teaming">View certificate<svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+          </li>
+          <li class="ctf-card rv">
+            <p class="ctf-when"><time datetime="2026-12-05">Dec 2026</time></p>
+            <h3>HackTheWeb CTF 2026</h3>
+            <p class="ctf-by">Peshawar Pentesters</p>
+            <p class="badge">Participant</p>
+            <a class="ctf-link" href="#certificates" data-cert="hacktheweb-ctf-2026">View certificate<svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+          </li>
         </ol>
-      </aside>
-
-      <a class="scroll-cue" href="#about"><svg aria-hidden="true"><use href="#i-down" /></svg><span>Scroll</span></a>
-    </section>
-
-    <!-- stats + crossing ticker bands -->
-    <section class="band" aria-label="At a glance">
-      <dl class="stats">
-        <div><dt>CTFs in 2026</dt><dd data-count="4">4</dd></div>
-        <div><dt>Certificates</dt><dd data-count="11" id="statCerts">11</dd></div>
-        <div><dt>Roles</dt><dd data-count="8">8</dd></div>
-        <div><dt>Years of experience</dt><dd><span data-count="4" id="statYrs">4</span>+</dd></div>
-      </dl>
-      <div class="tickers" aria-hidden="true">
-        <div class="ticker t-red"><div class="ticker-track">
-            <span>Cybersecurity Student</span><span>Student Ambassador, BugV</span><span>President, LBEF Entrepreneur Club</span><span>TryHackMe</span><span>Hack The Box</span><span>Kali Linux</span><span>Social Media Designer</span>
-            <span>Cybersecurity Student</span><span>Student Ambassador, BugV</span><span>President, LBEF Entrepreneur Club</span><span>TryHackMe</span><span>Hack The Box</span><span>Kali Linux</span><span>Social Media Designer</span>
-          </div></div>
-        <div class="ticker t-blue"><div class="ticker-track">
-            <span>Digital Creator</span><span>Tech Enthusiast</span><span>Community Builder</span><span>Burp Suite</span><span>Capture the Flag</span><span>Canva and Figma</span><span>Event planning</span>
-            <span>Digital Creator</span><span>Tech Enthusiast</span><span>Community Builder</span><span>Burp Suite</span><span>Capture the Flag</span><span>Canva and Figma</span><span>Event planning</span>
-          </div></div>
       </div>
     </section>
 
-    <!-- ===== ABOUT: bento ===== -->
+    <!-- ===== ABOUT ===== -->
     <section class="sec" id="about" aria-labelledby="aboutTitle">
       <div class="wrap">
         <div class="head rv">
           <h2 class="h2" id="aboutTitle">About me</h2>
         </div>
-        <div class="bento">
-          <article class="tile t-stmt rv">
-            <p class="statement">I’m interested in <em>cyber security, IT, web technology and digital creativity</em>,
-              and I enjoy learning by working on real projects and exploring new ideas.</p>
+        <div class="about-grid">
+          <div class="about-text rv">
+            <p class="statement">I’m interested in cyber security, IT, web technology and digital creativity, and I enjoy
+              learning by working on real projects and exploring new ideas.</p>
             <p>Through my student ambassador work I've gained experience communicating with students, supporting events
               and working with teams. I'm also building Twilr Production, where I explore design, content and digital
               growth. Alongside this, I keep developing my cybersecurity knowledge through regular study and hands-on
               practice.</p>
             <p class="roles-line">Cybersecurity student, club president, student ambassador and social media designer.</p>
-            <ul class="chips">
-              <li>Digital Creator</li>
-              <li>Tech Enthusiast</li>
-              <li>Community Builder</li>
-            </ul>
-          </article>
-          <article class="tile t-clock rv">
-            <p class="t-label">Kathmandu</p>
-            <p class="clock" data-clock>--:--</p>
-            <p class="t-sub">Nepal Time, UTC+5:45</p>
-            <svg class="peaks" viewBox="0 0 200 60" aria-hidden="true"><path d="M0 60 L38 26 L52 38 L84 8 L112 40 L128 28 L160 50 L176 40 L200 60Z" /></svg>
-          </article>
-          <article class="tile t-xp rv">
-            <p class="t-label">Experience</p>
-            <p class="big"><span id="yrs">4+</span><small>years</small></p>
-            <p class="t-sub">8 roles across clubs, teams and my own venture</p>
-          </article>
-          <article class="tile t-now rv">
-            <p class="t-label"><span class="pulse" aria-hidden="true"></span>Currently</p>
-            <ul class="now-list">
-              <li><b>President</b><span>LBEF Entrepreneur Club</span><em>Since Sep 2026</em></li>
-              <li><b>Student Ambassador</b><span>BugV</span><em>Since Sep 2026</em></li>
-              <li><b>Student Partner</b><span>TechAxis</span><em>Since Jun 2026</em></li>
-            </ul>
-          </article>
-          <article class="tile t-tool rv">
-            <p class="t-label">Core toolkit</p>
-            <ul class="toolkit">
-              <li>Kali Linux</li><li>Burp Suite</li><li>Linux and Bash</li><li>TryHackMe</li><li>Hack The Box</li><li>HTML, CSS, JS</li>
-            </ul>
-          </article>
-          <article class="tile t-open rv">
-            <p class="t-label">Open to</p>
-            <ul class="open-list"><li>Internships</li><li>Projects</li><li>Collaborations</li></ul>
-          </article>
-          <article class="tile t-find rv">
-            <p class="t-label">Find me</p>
-            <p>LinkedIn is the fastest way to reach me.</p>
-            <a class="btn btn-glass btn-sm" href="https://www.linkedin.com/in/sushant-budha-chhetri-25a792282/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-linkedin" /></svg>Open LinkedIn</a>
-          </article>
+            <ul class="chips"><li>Digital Creator</li><li>Tech Enthusiast</li><li>Community Builder</li></ul>
+          </div>
+          <aside class="glass facts rv" aria-label="At a glance">
+            <dl>
+              <div><dt>Studying</dt><dd>BSc IT in Cyber Security, LBEF (APU)</dd></div>
+              <div><dt>Based in</dt><dd>Kathmandu and Nepalgunj, Nepal</dd></div>
+              <div><dt>Local time</dt><dd><span class="mono" data-clock>--:--</span> Nepal Time</dd></div>
+              <div><dt>Experience</dt><dd><span id="yrs">4+</span> years across 8 roles</dd></div>
+              <div><dt>Currently</dt><dd>President, LBEF Entrepreneur Club<br>Student Ambassador, BugV<br>Student Partner, TechAxis</dd></div>
+              <div><dt>Open to</dt><dd>Internships, projects and collaborations</dd></div>
+            </dl>
+            <p class="facts-tools">Core toolkit</p>
+            <ul class="chips sm"><li>Kali Linux</li><li>Burp Suite</li><li>Linux and Bash</li><li>TryHackMe</li><li>Hack The Box</li><li>HTML, CSS, JS</li></ul>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- ===== JOURNEY: sideways route ===== -->
-    <section class="sec journey" id="journey" aria-labelledby="journeyTitle">
-      <div class="j-sticky">
-        <div class="wrap head rv">
+    <!-- ===== JOURNEY: vertical timeline ===== -->
+    <section class="sec" id="journey" aria-labelledby="journeyTitle">
+      <div class="wrap">
+        <div class="head rv">
           <h2 class="h2" id="journeyTitle">From curiosity to cybersecurity</h2>
           <p class="lead">How I got here, year by year.</p>
         </div>
-        <div class="j-rail" aria-hidden="true"><span id="jFill"></span><svg class="pennant" id="jFlag"><use href="#i-pennant" /></svg></div>
-        <div class="j-viewport" id="jViewport">
-          <ol class="j-track" id="jTrack">
-            <li class="yr">
-              <p class="yr-n">2022</p>
-              <p class="phase">The curiosity phase</p>
-              <h3>Starting out, and starting something</h3>
-              <ul>
-                <li><time datetime="2022-01">Jan 2022</time>Began <b>High School</b> at Sagarmatha E.B School.</li>
-                <li><time datetime="2022-07">Jul 2022</time>Started <b>Twilr Production</b>, my own venture for design, content and digital growth.</li>
-              </ul>
+        <div class="tl" id="timeline">
+          <div class="tl-line" aria-hidden="true"><span id="tlFill"></span></div>
+          <ol>
+            <li class="tl-item rv">
+              <p class="tl-year">2022</p>
+              <div class="glass tl-card">
+                <p class="phase">The curiosity phase</p>
+                <h3>Starting out, and starting something</h3>
+                <ul>
+                  <li><time datetime="2022-01">Jan 2022</time>Began <b>High School</b> at Sagarmatha E.B School.</li>
+                  <li><time datetime="2022-07">Jul 2022</time>Started <b>Twilr Production</b>, my own venture for design, content and digital growth.</li>
+                </ul>
+              </div>
             </li>
-            <li class="yr">
-              <p class="yr-n">2023</p>
-              <p class="phase">First team</p>
-              <h3>Leading people for the first time</h3>
-              <ul>
-                <li><time datetime="2023-10">Oct 2023</time>Became <b>Team Lead</b> at General Technology Pvt. Ltd. in Nepalganj.</li>
-              </ul>
+            <li class="tl-item rv">
+              <p class="tl-year">2023</p>
+              <div class="glass tl-card">
+                <p class="phase">First team</p>
+                <h3>Leading people for the first time</h3>
+                <ul>
+                  <li><time datetime="2023-10">Oct 2023</time>Became <b>Team Lead</b> at General Technology Pvt. Ltd. in Nepalganj.</li>
+                </ul>
+              </div>
             </li>
-            <li class="yr">
-              <p class="yr-n">2024</p>
-              <p class="phase">Foundation</p>
-              <h3>Finishing school, widening the view</h3>
-              <ul>
-                <li><time datetime="2024-04">Apr 2024</time>Completed High School at <b>Sagarmatha E.B School</b>.</li>
-                <li><time datetime="2024-06">Jun 2024</time>Wrapped up nine months as Team Lead.</li>
-                <li><time datetime="2024-12">Dec 2024</time>Attended <b>TEDxBaneshwor</b>: a day of talks and networking.</li>
-              </ul>
+            <li class="tl-item rv">
+              <p class="tl-year">2024</p>
+              <div class="glass tl-card">
+                <p class="phase">Foundation</p>
+                <h3>Finishing school, widening the view</h3>
+                <ul>
+                  <li><time datetime="2024-04">Apr 2024</time>Completed High School at <b>Sagarmatha E.B School</b>.</li>
+                  <li><time datetime="2024-06">Jun 2024</time>Wrapped up nine months as Team Lead.</li>
+                  <li><time datetime="2024-12">Dec 2024</time>Attended <b>TEDxBaneshwor</b>: a day of talks and networking.</li>
+                </ul>
+              </div>
             </li>
-            <li class="yr">
-              <p class="yr-n">2025</p>
-              <p class="phase">Real-world work</p>
-              <h3>First internship, then cybersecurity</h3>
-              <ul>
-                <li><time datetime="2025-05">May 2025</time><b>Social Media Designer</b> internship at Delta Dynamics Education and Visa Services.</li>
-                <li><time datetime="2025-11">Nov 2025</time>Started a <b>BSc IT in Cyber Security</b> at LBEF.</li>
-              </ul>
+            <li class="tl-item rv">
+              <p class="tl-year">2025</p>
+              <div class="glass tl-card">
+                <p class="phase">Real-world work</p>
+                <h3>First internship, then cybersecurity</h3>
+                <ul>
+                  <li><time datetime="2025-05">May 2025</time><b>Social Media Designer</b> internship at Delta Dynamics Education and Visa Services.</li>
+                  <li><time datetime="2025-11">Nov 2025</time>Started a <b>BSc IT in Cyber Security</b> at LBEF.</li>
+                </ul>
+              </div>
             </li>
-            <li class="yr yr-now">
-              <p class="yr-n">2026</p>
-              <p class="phase">Leading and securing, now</p>
-              <h3>Clubs, communities and security practice</h3>
-              <ul>
-                <li><time datetime="2026-04">Apr 2026</time><b>Social Media Manager</b> at Leo Club of Samarpan LBEF.</li>
-                <li><time datetime="2026-04">Apr 2026</time><b>General Member</b> at Code for Change.</li>
-                <li><time datetime="2026-06">Jun 2026</time><b>Student Partner</b> with TechAxis.</li>
-                <li><time datetime="2026-09">Sep 2026</time>Became <b>President</b> of the LBEF Entrepreneur Club.</li>
-                <li><time datetime="2026-09">Sep 2026</time><b>Student Ambassador</b> at BugV.</li>
-              </ul>
+            <li class="tl-item tl-now rv">
+              <p class="tl-year">2026</p>
+              <div class="glass tl-card">
+                <p class="phase">Leading and securing, now</p>
+                <h3>Clubs, communities and security practice</h3>
+                <ul>
+                  <li><time datetime="2026-04">Apr 2026</time><b>Social Media Manager</b> at Leo Club of Samarpan LBEF.</li>
+                  <li><time datetime="2026-04">Apr 2026</time><b>General Member</b> at Code for Change.</li>
+                  <li><time datetime="2026-05">May 2026</time>Took <b>first position</b> at the LBEF CTF Competition.</li>
+                  <li><time datetime="2026-06">Jun 2026</time><b>Student Partner</b> with TechAxis.</li>
+                  <li><time datetime="2026-09">Sep 2026</time>Became <b>President</b> of the LBEF Entrepreneur Club.</li>
+                  <li><time datetime="2026-09">Sep 2026</time><b>Student Ambassador</b> at BugV.</li>
+                </ul>
+              </div>
             </li>
-            <li class="yr yr-next">
-              <p class="yr-n">Next</p>
-              <h3>To be continued</h3>
-              <a class="btn btn-glass btn-sm" href="#contact">Be part of the next chapter</a>
+            <li class="tl-item tl-next rv">
+              <p class="tl-year">Next</p>
+              <div class="glass tl-card">
+                <h3>To be continued</h3>
+                <a class="btn btn-glass btn-sm" href="#contact">Be part of the next chapter</a>
+              </div>
             </li>
           </ol>
         </div>
@@ -307,8 +324,8 @@
           <h2 class="h2" id="xpTitle">Roles and responsibilities</h2>
           <p class="lead">Open any role for the details.</p>
         </div>
-        <div class="roles">
-          <details class="role rv" open data-start="2026-09" data-end="present">
+        <div class="roles glass rv">
+          <details class="role" open data-start="2026-09" data-end="present">
             <summary>
               <span class="r-title">President</span>
               <span class="r-org">LBEF Entrepreneur Club, LBEF College</span>
@@ -325,7 +342,7 @@
               <ul class="chips sm"><li>Leadership</li><li>Planning</li><li>Entrepreneurship</li></ul>
             </div>
           </details>
-          <details class="role rv" data-start="2026-09" data-end="present">
+          <details class="role" data-start="2026-09" data-end="present">
             <summary>
               <span class="r-title">Student Ambassador</span>
               <span class="r-org">BugV</span>
@@ -340,7 +357,7 @@
               <ul class="chips sm"><li>Cybersecurity</li><li>Bug bounty</li><li>Outreach</li></ul>
             </div>
           </details>
-          <details class="role rv" data-start="2026-06" data-end="present">
+          <details class="role" data-start="2026-06" data-end="present">
             <summary>
               <span class="r-title">Student Partner</span>
               <span class="r-org">TechAxis</span>
@@ -354,7 +371,7 @@
               <ul class="chips sm"><li>Tech</li><li>Student network</li></ul>
             </div>
           </details>
-          <details class="role rv" data-start="2026-04" data-end="present">
+          <details class="role" data-start="2026-04" data-end="present">
             <summary>
               <span class="r-title">Social Media Manager</span>
               <span class="r-org">Leo Club of Samarpan LBEF, Kathmandu District</span>
@@ -367,7 +384,7 @@
               <ul class="chips sm"><li>Social media</li><li>Design</li><li>Volunteering</li></ul>
             </div>
           </details>
-          <details class="role rv" data-start="2026-04" data-end="2026-07">
+          <details class="role" data-start="2026-04" data-end="2026-07">
             <summary>
               <span class="r-title">General Member</span>
               <span class="r-org">Code for Change, Kathmandu</span>
@@ -379,7 +396,7 @@
               <ul class="chips sm"><li>Tech community</li></ul>
             </div>
           </details>
-          <details class="role rv" data-start="2025-05" data-end="2025-07">
+          <details class="role" data-start="2025-05" data-end="2025-07">
             <summary>
               <span class="r-title">Social Media Designer</span>
               <span class="r-org">Delta Dynamics Education and Visa Services, internship</span>
@@ -393,7 +410,7 @@
               <ul class="chips sm"><li>Graphic design</li><li>Content planning</li><li>Campaigns</li></ul>
             </div>
           </details>
-          <details class="role rv" data-start="2023-10" data-end="2024-06">
+          <details class="role" data-start="2023-10" data-end="2024-06">
             <summary>
               <span class="r-title">Team Lead</span>
               <span class="r-org">General Technology Pvt. Ltd., Nepalganj</span>
@@ -405,7 +422,7 @@
               <ul class="chips sm"><li>Team management</li><li>Tech</li></ul>
             </div>
           </details>
-          <details class="role rv" data-start="2022-07" data-end="present">
+          <details class="role" data-start="2022-07" data-end="present">
             <summary>
               <span class="r-title">Self-employed</span>
               <span class="r-org">Twilr Production, Nepalganj</span>
@@ -422,10 +439,10 @@
       </div>
     </section>
 
-    <!-- ===== WORK ===== -->
+    <!-- ===== PROJECTS ===== -->
     <section class="sec" id="work" aria-labelledby="workTitle">
       <div class="wrap">
-        <div class="head head-row rv">
+        <div class="head rv">
           <h2 class="h2" id="workTitle">Things I've built and shipped</h2>
           <div class="seg" role="group" aria-label="Filter projects">
             <button type="button" data-filter="all" aria-pressed="true">All</button>
@@ -440,7 +457,7 @@
               <div class="browser">
                 <div class="b-bar"><i></i><i></i><i></i><span>swabud.tech</span></div>
                 <div class="b-body">
-                  <p class="sw-logo">SWABUD<b>.</b> <span class="sw-live">Live</span></p>
+                  <p class="sw-logo">SWABUD <span class="sw-live">Live</span></p>
                   <p class="sw-kicker">Discover. Connect. Grow.</p>
                   <p class="sw-h">Your next opportunity starts here.</p>
                   <p class="sw-sub">Tech opportunities for students in Nepal.</p>
@@ -449,7 +466,7 @@
               </div>
             </div>
             <div class="proj-body">
-              <p class="p-meta"><span class="cat c-web">Web</span>Oct 2026 to now</p>
+              <p class="p-meta"><span class="cat">Web</span>Oct 2026 to now</p>
               <h3>SWABUD, student opportunity platform</h3>
               <p>A platform helping students in Nepal discover verified hackathons, scholarships, fellowships, tech
                 events and learning resources. Students can save opportunities, track applications and submit
@@ -463,15 +480,17 @@
 
           <article class="proj rv" data-cat="security" data-tilt>
             <div class="art art-term" aria-hidden="true">
-              <p class="tl-bar">kali@lab: ~</p>
-              <p><span class="k-u">┌──(kali@lab)-[~]</span></p>
-              <p><span class="k-u">└─$</span> sudo openvpn lab.ovpn</p>
-              <p class="k-ok">[+] connected to training network</p>
-              <p class="k-ok">[+] target machine is up</p>
-              <p><span class="k-u">└─$</span> submit flag<span class="caret"></span></p>
+              <div class="mini-term">
+                <p class="tl-bar"><i></i><i></i><i></i>kali@lab: ~</p>
+                <p><span class="k-u">┌──(kali@lab)-[~]</span></p>
+                <p><span class="k-u">└─$</span> sudo openvpn lab.ovpn</p>
+                <p class="k-ok">[+] connected to training network</p>
+                <p class="k-ok">[+] target machine is up</p>
+                <p><span class="k-u">└─$</span> submit flag<span class="caret"></span></p>
+              </div>
             </div>
             <div class="proj-body">
-              <p class="p-meta"><span class="cat c-sec">Security</span>Ongoing</p>
+              <p class="p-meta"><span class="cat">Security</span>Ongoing</p>
               <h3>Hands-on security labs</h3>
               <p>Practising security skills in guided rooms and machines on TryHackMe and Hack The Box, working with
                 Kali Linux and Burp Suite alongside my BSc coursework.</p>
@@ -490,7 +509,7 @@
               </div>
             </div>
             <div class="proj-body">
-              <p class="p-meta"><span class="cat c-web">Web</span>In progress</p>
+              <p class="p-meta"><span class="cat">Web</span>In progress</p>
               <h3>NISC website and member portal</h3>
               <p>Building the official website for the Nepalgunj IT Students Community (NISC), plus a member login
                 portal. Admins create every account, and members sign in with Admin, Team or Student access. Hosted for
@@ -504,19 +523,19 @@
               <div class="browser mini">
                 <div class="b-bar"><i></i><i></i><i></i><span>budhasushant.com.np</span></div>
                 <div class="b-body">
-                  <svg class="pennant"><use href="#i-pennant" /></svg>
-                  <p class="ms-name">Sushant</p>
+                  <span class="ms-av">SB</span>
+                  <p class="ms-name">Sushant Budha Chhetri</p>
                   <p class="ms-line"></p><p class="ms-line short"></p>
                   <p class="ms-lock"><svg><use href="#i-shield" /></svg>HTTPS, strict CSP</p>
                 </div>
               </div>
             </div>
             <div class="proj-body">
-              <p class="p-meta"><span class="cat c-web">Web</span>2026</p>
+              <p class="p-meta"><span class="cat">Web</span>2026</p>
               <h3>Personal portfolio</h3>
-              <p>This site: hand-coded and responsive, served over HTTPS with a strict Content Security Policy and a
-                security.txt contact.</p>
-              <ul class="chips sm"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Canvas</li><li>Content Security Policy</li></ul>
+              <p>This site: hand-coded and responsive, with dark and light modes, served over HTTPS with a strict
+                Content Security Policy and a security.txt contact.</p>
+              <ul class="chips sm"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Content Security Policy</li></ul>
               <p class="p-links"><a href="#top">You're on it</a></p>
             </div>
           </article>
@@ -527,7 +546,7 @@
               <p class="tw-2">Production</p>
             </div>
             <div class="proj-body">
-              <p class="p-meta"><span class="cat c-des">Design</span>Jul 2022 to now</p>
+              <p class="p-meta"><span class="cat">Design</span>Jul 2022 to now</p>
               <h3>Twilr Production</h3>
               <p>My own side venture for exploring design, content and digital growth, where I practise branding,
                 visuals and social content on real work.</p>
@@ -545,7 +564,7 @@
               <p class="ty-sw"><i></i><i></i><i></i><i></i></p>
             </div>
             <div class="proj-body">
-              <p class="p-meta"><span class="cat c-des">Design</span>May to Jul 2025</p>
+              <p class="p-meta"><span class="cat">Design</span>May to Jul 2025</p>
               <h3>Social media design for Delta Dynamics</h3>
               <p>Graphics for social platforms, content planning and support on digital marketing campaigns for an
                 education and visa services company.</p>
@@ -554,11 +573,12 @@
           </article>
 
           <article class="proj rv" data-cat="design" data-tilt>
-            <div class="art art-grid" aria-hidden="true">
-              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <div class="art art-ripple" aria-hidden="true">
+              <span class="rp"></span><span class="rp"></span><span class="rp"></span>
+              <svg><use href="#i-people" /></svg>
             </div>
             <div class="proj-body">
-              <p class="p-meta"><span class="cat c-des">Design</span>Apr 2026 to now</p>
+              <p class="p-meta"><span class="cat">Design</span>Apr 2026 to now</p>
               <h3>Leo Club of Samarpan LBEF</h3>
               <p>Running the club's social media as Social Media Manager, so members and supporters can follow its
                 service work.</p>
@@ -567,10 +587,10 @@
           </article>
         </div>
 
-        <div class="next-up rv">
+        <div class="next-up glass rv">
           <p><b>Security write-ups are next.</b> Lab walkthroughs and notes from my cybersecurity practice will land
             here. Working on something in security, tech or digital media? I'd be glad to help.</p>
-          <a class="btn btn-hot" href="#contact">Collaborate with me</a>
+          <a class="btn btn-solid" href="#contact">Collaborate with me</a>
         </div>
       </div>
     </section>
@@ -582,31 +602,31 @@
           <h2 class="h2" id="skillsTitle">Tools I work with</h2>
         </div>
         <div class="kit">
-          <article class="kit-card k-sec rv">
-            <svg class="kit-ic" aria-hidden="true"><use href="#i-shield" /></svg>
+          <article class="glass kit-card k1 rv">
+            <span class="kit-ic"><svg aria-hidden="true"><use href="#i-shield" /></svg></span>
             <h3>Security and systems</h3>
-            <ul class="chips"><li>Kali Linux</li><li>Burp Suite</li><li>Rocky Linux</li><li>Linux and Bash</li></ul>
+            <ul class="chips sm"><li>Kali Linux</li><li>Burp Suite</li><li>Rocky Linux</li><li>Linux and Bash</li></ul>
           </article>
-          <article class="kit-card k-web rv">
-            <svg class="kit-ic" aria-hidden="true"><use href="#i-code" /></svg>
+          <article class="glass kit-card k2 rv">
+            <span class="kit-ic"><svg aria-hidden="true"><use href="#i-code" /></svg></span>
             <h3>Web</h3>
-            <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>WordPress</li></ul>
+            <ul class="chips sm"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>WordPress</li></ul>
           </article>
-          <article class="kit-card k-des rv">
-            <svg class="kit-ic" aria-hidden="true"><use href="#i-pen" /></svg>
+          <article class="glass kit-card k3 rv">
+            <span class="kit-ic"><svg aria-hidden="true"><use href="#i-pen" /></svg></span>
             <h3>Design and media</h3>
-            <ul class="chips"><li>Canva</li><li>Figma</li><li>Premiere and CapCut</li><li>Meta Business Suite</li></ul>
+            <ul class="chips sm"><li>Canva</li><li>Figma</li><li>Premiere and CapCut</li><li>Meta Business Suite</li></ul>
           </article>
-          <article class="kit-card k-learn rv">
-            <svg class="kit-ic" aria-hidden="true"><use href="#i-flag" /></svg>
+          <article class="glass kit-card k4 rv">
+            <span class="kit-ic"><svg aria-hidden="true"><use href="#i-flag" /></svg></span>
             <h3>Learning</h3>
-            <ul class="chips"><li>TryHackMe</li><li>Hack The Box</li></ul>
+            <ul class="chips sm"><li>TryHackMe</li><li>Hack The Box</li></ul>
             <p class="kit-note">Guided rooms, machines and challenges alongside my BSc coursework.</p>
           </article>
         </div>
-        <div class="soft rv">
+        <div class="glass soft rv">
           <h3><svg aria-hidden="true"><use href="#i-people" /></svg>Soft skills</h3>
-          <ul class="chips"><li>Leadership</li><li>Team management</li><li>Event planning</li><li>Communication</li><li>Teamwork</li><li>Content planning</li><li>Community engagement</li></ul>
+          <ul class="chips sm"><li>Leadership</li><li>Team management</li><li>Event planning</li><li>Communication</li><li>Teamwork</li><li>Content planning</li><li>Community engagement</li></ul>
         </div>
       </div>
     </section>
@@ -639,7 +659,7 @@
           <p id="lbBy"></p>
         </div>
         <div class="cert-actions">
-          <a class="btn btn-hot btn-sm" id="lbDrive" href="#" target="_blank" rel="noopener noreferrer">Verify on Google Drive</a>
+          <a class="btn btn-solid btn-sm" id="lbDrive" href="#" target="_blank" rel="noopener noreferrer">Verify on Google Drive</a>
           <a class="btn btn-glass btn-sm" id="lbVerify" href="#" target="_blank" rel="noopener noreferrer">Verify on issuer site</a>
         </div>
       </div>
@@ -665,7 +685,7 @@
                 placeholder="type help and press Enter" aria-label="Terminal command">
             </form>
           </div>
-          <aside class="term-side rv" aria-label="Terminal commands">
+          <aside class="glass term-side rv" aria-label="Terminal commands">
             <h3><svg aria-hidden="true"><use href="#i-terminal" /></svg>Try a command</h3>
             <div class="cmds" id="cmdChips">
               <button type="button" data-cmd="help">help</button>
@@ -695,19 +715,19 @@
           <h2 class="h2" id="nowTitle">What I'm working on now</h2>
         </div>
         <div class="now-grid">
-          <article class="build rv">
+          <article class="glass build rv">
             <p class="build-tag"><span class="pulse" aria-hidden="true"></span>Now building</p>
             <h3>NISC website and member portal</h3>
             <p>The official site for the Nepalgunj IT Students Community, with a private login area for members.</p>
             <div class="build-bar" aria-hidden="true"><span></span></div>
             <ul class="checks">
-              <li>Public website for the community</li>
-              <li>Member login with no public sign-up: admins issue credentials</li>
-              <li>Three access levels: Admin creates every account, Team for community team members, Student for community members</li>
-              <li>Free hosting on Cloudflare and GitHub</li>
+              <li><svg aria-hidden="true"><use href="#i-check" /></svg>Public website for the community</li>
+              <li><svg aria-hidden="true"><use href="#i-check" /></svg>Member login with no public sign-up: admins issue credentials</li>
+              <li><svg aria-hidden="true"><use href="#i-check" /></svg>Three access levels: Admin creates every account, Team for community team members, Student for community members</li>
+              <li><svg aria-hidden="true"><use href="#i-check" /></svg>Free hosting on Cloudflare and GitHub</li>
             </ul>
           </article>
-          <div class="tasks rv">
+          <div class="glass tasks rv">
             <p class="tasks-head"><b>Active</b><span id="today"></span></p>
             <ul>
               <li><span><b>Leading the LBEF Entrepreneur Club</b>President since Sep 2026</span><em class="s-go">Ongoing</em></li>
@@ -725,9 +745,9 @@
     <!-- ===== CONTACT ===== -->
     <section class="sec contact" id="contact" aria-labelledby="contactTitle">
       <div class="wrap">
-        <h2 class="mega rv" id="contactTitle">Let's build something secure.</h2>
-        <div class="contact-grid">
-          <div class="rv">
+        <div class="contact-panel rv">
+          <div class="contact-main">
+            <h2 class="h2 mega" id="contactTitle">Let's build something secure.</h2>
             <p class="lead">Internships, projects, collaborations, or a question about cybersecurity or digital media.
               If you're working on something in security, tech or digital media, I'd be glad to connect.</p>
             <p class="email-line">
@@ -735,13 +755,13 @@
               <button class="btn btn-glass btn-sm" type="button" id="copyEmail">Copy</button>
             </p>
             <div class="cta">
-              <a class="btn btn-hot" href="mailto:contact@budhasushant.com.np?subject=Hello%20Sushant">Write me an email</a>
-              <a class="btn btn-glass" href="cv/Sushant-Budha-Chhetri-CV.pdf" download>Download resume</a>
+              <a class="btn btn-solid" href="mailto:contact@budhasushant.com.np?subject=Hello%20Sushant">Write me an email</a>
+              <a class="btn btn-glass" href="cv/Sushant-Budha-Chhetri-CV.pdf" download><svg aria-hidden="true"><use href="#i-download" /></svg>Download resume</a>
             </div>
             <h3 class="helps-title">I can help with</h3>
-            <ul class="chips"><li>Social media design</li><li>Graphics in Canva and Figma</li><li>Short video edits</li><li>WordPress and HTML sites</li><li>Event planning</li><li>Student outreach</li></ul>
+            <ul class="chips sm"><li>Social media design</li><li>Graphics in Canva and Figma</li><li>Short video edits</li><li>WordPress and HTML sites</li><li>Event planning</li><li>Student outreach</li></ul>
           </div>
-          <dl class="card-info rv">
+          <dl class="card-info">
             <div><dt>Name</dt><dd>Sushant Budha Chhetri</dd></div>
             <div><dt>Role</dt><dd>IT and digital technology enthusiast</dd></div>
             <div><dt>Phone</dt><dd><a href="tel:+9779826599812">+977 9826599812</a></dd></div>
@@ -759,7 +779,7 @@
     <div class="wrap">
       <div class="foot-grid">
         <div>
-          <p class="foot-brand"><svg class="pennant" aria-hidden="true"><use href="#i-pennant" /></svg>Sushant Budha Chhetri</p>
+          <p class="foot-brand"><span class="av">SB</span>Sushant Budha Chhetri</p>
           <p class="foot-tag">Learning by doing and sharing what I learn.</p>
           <ul class="soc" aria-label="Social links">
             <li><a href="https://www.linkedin.com/in/sushant-budha-chhetri-25a792282/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg><use href="#i-linkedin" /></svg></a></li>
@@ -771,18 +791,17 @@
           </ul>
         </div>
         <nav class="foot-nav" aria-label="Footer">
-          <a href="#about">About</a><a href="#journey">Journey</a><a href="#experience">Experience</a><a href="#work">Work</a>
+          <a href="#about">About</a><a href="#journey">Journey</a><a href="#experience">Experience</a><a href="#work">Projects</a>
           <a href="#skills">Skills</a><a href="#certificates">Certificates</a><a href="#terminal">Terminal</a><a href="#contact">Contact</a>
         </nav>
       </div>
-      <p class="foot-word" aria-hidden="true">Sushant</p>
       <div class="foot-bot">
         <p>© <span data-year>2026</span> Sushant Budha Chhetri. All rights reserved.</p>
         <p class="foot-links"><a href="/.well-known/security.txt">security.txt</a><a href="#top">Back to top</a></p>
       </div>
     </div>
   </footer>
-  <script src="assets/js/main.js?v=2026-12-21.3" defer></script>
+  <script src="assets/js/main.js?v=2026-12-21.4" defer></script>
 </body>
 
 </html>

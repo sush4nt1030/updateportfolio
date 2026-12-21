@@ -1,23 +1,29 @@
-# budhasushant.com.np · Portfolio v9 "Night summit"
+# budhasushant.com.np · Portfolio v10 "Glass"
 
 Personal portfolio for **Sushant Budha Chhetri**, cybersecurity student (BSc IT in Cyber Security, APU / APIIT).
 Plain HTML, CSS and JavaScript. No framework, no build step, no tracking.
 
-The design is a night sky over the Himalaya in the colours of Nepal's flag: deep blue, crimson and white.
-The hero is a live 3D mountain range drawn as glowing points on a `<canvas>`, swept by a crimson security
-"scan" beam. One numbered pennant flag stands on a summit for each CTF certificate, joined by a route in
-date order. The name is set in Anybody, a variable font whose letters widen near the mouse pointer.
-Body text is Instrument Sans; JetBrains Mono is used in the terminal and for credential IDs.
+The design is frosted glass over a soft blue, violet and cyan glow. Text stays plain white (dark mode)
+or near-black (light mode). Headings and body use Plus Jakarta Sans; JetBrains Mono is used in the
+terminal, dates and credential IDs. Cards tilt slightly toward the mouse and a soft light follows the
+pointer across glass panels. The Journey line fills as you scroll.
 
-Everything moving respects "reduce motion": the mountains are drawn once, nothing slides in, and the
-Journey section scrolls sideways by itself instead of being pinned.
+**Dark and light mode:** the round button in the header switches between them. The new mode spreads
+out from the button as a circle (in browsers with View Transitions). The choice is saved in the
+browser (`localStorage` key `theme`); first-time visitors get their system setting.
+`assets/js/theme.js` sets the mode before the page paints, so it never flashes the wrong colours.
+The terminal also understands `theme`.
+
+Everything moving respects "reduce motion": the glow stays still, nothing slides in, and the mode
+switches without the circle.
 
 ## Files
 
 ```
 index.html                 The whole page
 assets/css/style.css       Styles
-assets/js/main.js          CERTIFICATES list (top of file), 3D mountains, terminal, filters, clock, menu
+assets/js/main.js          CERTIFICATES list (top of file), theme switch, terminal, filters, clock, menu
+assets/js/theme.js         Picks dark or light mode before the page paints (keep it in <head>)
 assets/certs/              Certificate images (JPG, newest first via the "issued" date)
 cv/                        Your resume PDF (the Resume buttons download it)
 favicon.svg, og-image.jpg  Tab icon and social share preview (1200×630)
@@ -57,17 +63,14 @@ CNAME                      Custom domain for GitHub Pages (www.budhasushant.com.
 - The counter ("11 certificates and 1 event") updates by itself.
 - Then change the `?v=` date on the CSS and JS links (see "Other edits").
 
-### CTF certificates and the mountain flags
+### CTF competitions
 
-The mountains in the hero carry 4 flags, one per CTF certificate, numbered oldest first. Each CTF card
-shows "Flag N", worked out from the dates. A fifth CTF certificate still shows up in the certificate
-list, but gets no flag until a fifth summit is added. To add one, in `assets/js/main.js`:
-
-1. Add a summit to `const PEAKS = [ … ]` as `[x, z, height]`, for example `[1.7, 3.8, 1.3]`
-   (x is left/right, z is distance, height about 0.6 to 1.4). The route joins the summits in list order.
-2. Change `const MAP_FLAGS = 4;` to `5`.
-3. In `index.html`, add a row to the flag list (`<ol class="flags-list">`) in the hero, with
-   `data-cert="…"` set to the certificate image's file name without `.jpg`.
+The "Four capture-the-flag competitions" section under the hero is a list in `index.html`
+(`<ol class="ctf-list">`). Each `<li class="ctf-card">` has a **View certificate** link with
+`data-cert="…"` set to the certificate image's file name without `.jpg`; clicking it filters the
+certificates to CTF and highlights that card. To add a competition, copy one `<li class="ctf-card">`,
+change the text and `data-cert`, and add `win` to the class for a podium finish (gold outline).
+Update the heading and the "CTFs in 2026" number in the hero (`data-count`) to match.
 
 ## Hosting (GitHub Pages + Cloudflare)
 
@@ -85,19 +88,19 @@ The site is published by GitHub Pages from the `main` branch, with Cloudflare in
 ## Other edits
 
 - **After changing `main.js` or `style.css`** (adding a certificate, for example), change the version in
-  `?v=2026-12-21.3` on their two links in `index.html` and on the stylesheet link in `404.html`
+  `?v=2026-12-21.4` on the CSS, `main.js` and `theme.js` links in `index.html`, and on the CSS and `theme.js` links in `404.html`
   (e.g. to today's date). Cloudflare tells browsers to keep these files for 4 hours, so without a new
   `?v=` visitors keep seeing the old version.
 - **Resume:** replace `cv/Sushant-Budha-Chhetri-CV.pdf` (keep the file name).
 - **New role:** copy a `<details class="role">` block in the EXPERIENCE section (`<div class="roles">`); set
   `data-start` / `data-end` (`present` works). Dates and durations are filled in automatically.
 - **New journey step:** copy an `<li>` inside a year's `<ul>` in the JOURNEY section, or a whole
-  `<li class="yr">` card for a new year (before the dashed "Next" card). Move `yr-now` to the newest year.
-  The sideways scroll adapts to the number of cards by itself.
+  `<li class="tl-item">` for a new year (before the dashed "Next" item). Move `tl-now` to the newest year.
 - **New project:** copy an `<article class="proj" data-cat="security|web|design" data-tilt>` block in WORK.
   Its picture at the top is a small HTML drawing inside `<div class="art …">`; copy one from another project.
-- **Numbers under the hero** ("CTFs in 2026", roles): edit the `data-count` values in the `.stats` list.
-  The certificate count and years of experience are filled in automatically.
+- **Glass cards in the hero** ("CTFs in 2026", certificates, experience): they are the three `<a class="hc">`
+  in `.hero-cards`. Edit the CTF number in `data-count`; the certificate count and years of experience are
+  filled in automatically.
 - **Terminal answers:** edit the `C = { ... }` commands in `assets/js/main.js` (e.g. `whoami`, `projects`, `nisc`).
 - **No inline styles:** the Content Security Policy blocks `style="…"` attributes and `<style>` tags,
   so put all styling in `assets/css/style.css`.

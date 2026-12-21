@@ -86,7 +86,6 @@
   ];
   // Newest first, whatever order the entries above are written in.
   CERTIFICATES.sort((a, b) => String(b.issued || '').localeCompare(String(a.issued || '')));
-
   document.documentElement.classList.add('js');
   const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const safeUrl = u => (/^(https?:|mailto:|tel:)/i.test(u || '') || /^[\w./-]+$/.test(u || '')) ? u : '';
@@ -97,8 +96,41 @@
 
   $$('[data-year]').forEach(el => { el.textContent = NOW.getFullYear(); });
 
-  /* ---- Header: menu, scrolled state, progress bar ---- */
-  const bar = $('#topBar'), menuBtn = $('#menuBtn'), prog = $('#progress');
+  /* ---- Dark / light mode ---- */
+  const root = document.documentElement, themeBtn = $('#themeBtn');
+  const themeMeta = $('meta[name="theme-color"]');
+  const applyTheme = t => {
+    root.setAttribute('data-theme', t);
+    if (themeMeta) themeMeta.setAttribute('content', t === 'light' ? '#F5F6FA' : '#07080F');
+    if (themeBtn) {
+      themeBtn.setAttribute('aria-pressed', String(t === 'light'));
+      themeBtn.setAttribute('aria-label', t === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
+      themeBtn.title = t === 'light' ? 'Dark mode' : 'Light mode';
+    }
+  };
+  applyTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+  if (themeBtn) themeBtn.addEventListener('click', e => {
+    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    try { localStorage.setItem('theme', next); } catch (err) { /* storage blocked */ }
+    if (reduce || !document.startViewTransition) { applyTheme(next); return; }
+    // the new theme grows out of the button as a circle
+    const r = themeBtn.getBoundingClientRect();
+    const x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2;
+    const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const vt = document.startViewTransition(() => applyTheme(next));
+    vt.ready.then(() => {
+      root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${R}px at ${x}px ${y}px)`] },
+        { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)', pseudoElement: '::view-transition-new(root)' });
+    }).catch(() => {});
+  });
+  // follow the system setting until the visitor picks one
+  try {
+    const mq = matchMedia('(prefers-color-scheme: light)');
+    mq.addEventListener('change', ev => { let saved = null; try { saved = localStorage.getItem('theme'); } catch (err) { /* */ } if (!saved) applyTheme(ev.matches ? 'light' : 'dark'); });
+  } catch (err) { /* old browser */ }
+
+  /* ---- Header: menu and scrolled state ---- */
+  const bar = $('#topBar'), menuBtn = $('#menuBtn');
   const setMenu = open => {
     if (!bar || !menuBtn) return;
     bar.classList.toggle('open', open);
@@ -108,6 +140,7 @@
   if (menuBtn) menuBtn.addEventListener('click', () => setMenu(!bar.classList.contains('open')));
   $$('#nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && bar && bar.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+  document.addEventListener('click', e => { if (bar && bar.classList.contains('open') && !bar.contains(e.target)) setMenu(false); });
 
   /* ---- Kathmandu clock and today's date ---- */
   const clocks = $$('[data-clock]'), today = $('#today');
@@ -141,209 +174,6 @@
   const nCerts = CERTIFICATES.filter(c => c.category !== 'events').length;
   const statCerts = $('#statCerts'); if (statCerts) { statCerts.dataset.count = nCerts; statCerts.textContent = nCerts; }
 
-  /* =====================================================================
-     HERO: a 3D Himalaya drawn as a point cloud, swept by a crimson scan
-     beam, with a flag on the summit of each CTF (oldest first).
-     ===================================================================== */
-  const cv = $('#terrain');
-  if (cv && cv.getContext) {
-    const ctx = cv.getContext('2d');
-    const DPR = Math.min(2, window.devicePixelRatio || 1);
-    const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
-    const sm = t => t * t * (3 - 2 * t);
-    const vnoise = (x, y) => {
-      const xi = Math.floor(x), yi = Math.floor(y), u = sm(x - xi), v = sm(y - yi);
-      const a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1);
-      return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
-    };
-    const fbm = (x, y) => vnoise(x, y) * .5 + vnoise(x * 2.07, y * 2.07) * .27 + vnoise(x * 4.3, y * 4.3) * .13;
-    // summits: [x, z, height]; flag 1 is the oldest CTF, flag 4 the newest and highest
-    const PEAKS = [[-0.2, 1.55, .62], [0.62, 2.05, .82], [0.12, 2.85, 1], [1.1, 3.3, 1.22]];
-    const height = (x, z) => {
-      let h = 0;
-      for (const [px, pz, a] of PEAKS) { const dx = x - px, dz = z - pz; const r2 = dx * dx + dz * dz; h += a * (.72 * Math.exp(-r2 / (2 * .3 * .3)) + .28 * Math.exp(-r2 / (2 * .75 * .75))); }
-      h += .55 * Math.exp(-((z - 4.3) ** 2) / .7) * (.55 + .6 * fbm(x * 1.3 + 7, z * .7));   // far range
-      h += .22 * fbm(x * 1.1 + 3, z * 1.1 + 1) - .1;
-      h *= .45 + .55 * sm(clamp((z - .1) / 1.2, 0, 1));                                       // flatter in front
-      return Math.max(0, h);
-    };
-    let NX, NZ, PX, PY, PZ, N, W = 0, H = 0, F = 1, cx = 0, cy = 0, camX = -0.95, mobile = false;
-    const X0 = -3.4, X1 = 3.4, Z0 = 0.15, Z1 = 4.9;
-    const build = () => {
-      NX = mobile ? 86 : 140; NZ = mobile ? 52 : 78; N = NX * NZ;
-      PX = new Float32Array(N); PY = new Float32Array(N); PZ = new Float32Array(N);
-      let i = 0;
-      for (let k = 0; k < NZ; k++) {
-        const z = Z0 + (Z1 - Z0) * (k / (NZ - 1));
-        for (let j = 0; j < NX; j++, i++) {
-          const x = X0 + (X1 - X0) * (j / (NX - 1));
-          PX[i] = x; PZ[i] = z; PY[i] = height(x, z) * .95;
-        }
-      }
-    };
-    const FLAGS = PEAKS.map(([x, z]) => {
-      // climb to the local summit so the flag sits on top
-      let bx = x, bz = z, bh = height(x, z);
-      for (let s = 0; s < 40; s++) {
-        let moved = false;
-        for (const [dx, dz] of [[.02, 0], [-.02, 0], [0, .02], [0, -.02]]) { const h = height(bx + dx, bz + dz); if (h > bh) { bh = h; bx += dx; bz += dz; moved = true; } }
-        if (!moved) break;
-      }
-      return { x: bx, z: bz, y: bh * .95 };
-    });
-    const STARS = Array.from({ length: 170 }, (_, i) => [hash(i, 1.7), hash(i, 9.1) * .5, .4 + hash(i, 4.2) * 1.3, hash(i, 2.5) * 6.28]);
-    const size = () => {
-      const r = cv.getBoundingClientRect();
-      W = Math.max(1, Math.round(r.width * DPR)); H = Math.max(1, Math.round(r.height * DPR));
-      cv.width = W; cv.height = H;
-      const wasMobile = mobile; mobile = r.width < 980;
-      if (!PX || wasMobile !== mobile) build();
-      F = mobile ? Math.min(H * 1.15, W * .78) : Math.min(H * .95, W * .72);
-      cx = W * .5; cy = H * (mobile ? .56 : .5);
-      camX = mobile ? -0.15 : -1.12;
-    };
-    let yaw = 0, pitch = .3, tYaw = 0, tPitch = 0, scrollP = 0, start = performance.now(), raf = 0, visible = true;
-    const proj = (x, y, z, out) => {
-      // yaw around the middle of the range, then a camera that looks down
-      const dx = x, dz = z - 2.4, c = Math.cos(yaw), s = Math.sin(yaw);
-      const rx = dx * c - dz * s, rz = dx * s + dz * c + 2.4;
-      const vx = rx - camX, vy = y - (1.1 - scrollP * .3), vz = rz - (-1.5 + scrollP * 1.4);
-      const cp = Math.cos(pitch), sp = Math.sin(pitch);
-      const zc = vz * cp - vy * sp, yc = vy * cp + vz * sp;
-      if (zc < .15) return false;
-      out[0] = cx + vx * F / zc; out[1] = cy - yc * F / zc; out[2] = zc;
-      return true;
-    };
-    const NB = 7, COLS = ['#5B83FF', '#E4EBFF', '#FF3358'];
-    const buckets = COLS.map(() => Array.from({ length: NB }, () => []));
-    const P = [0, 0, 0], Q = [0, 0, 0];
-    const pennant = (x, y, L, a) => {
-      const u = L / 46;
-      ctx.beginPath();
-      ctx.moveTo(x, y); ctx.lineTo(x + 24 * u, y + 17 * u); ctx.lineTo(x + 9 * u, y + 17 * u); ctx.lineTo(x + 24 * u, y + 36 * u); ctx.lineTo(x, y + 36 * u); ctx.closePath();
-      ctx.globalAlpha = a; ctx.fillStyle = '#FF2E55'; ctx.shadowColor = '#FF2E55'; ctx.shadowBlur = 22 * DPR; ctx.fill();
-      ctx.shadowBlur = 0; ctx.lineWidth = 1.2 * DPR; ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.stroke();
-    };
-    const draw = now => {
-      const t = (now - start) / 1000;
-      yaw += (tYaw + Math.sin(t * .08) * .16 - yaw) * .05;
-      pitch += (.3 + tPitch - pitch) * .05;
-      ctx.clearRect(0, 0, W, H);
-      // stars
-      for (const [sx, sy, sr, ph] of STARS) {
-        ctx.globalAlpha = .25 + .45 * (.5 + .5 * Math.sin(t * 1.3 + ph));
-        ctx.fillStyle = '#DCE6FF';
-        ctx.fillRect(sx * W, sy * H, sr * DPR, sr * DPR);
-      }
-      // terrain point cloud
-      buckets.forEach(b => b.forEach(l => { l.length = 0; }));
-      const scanZ = Z0 + ((t * .55) % 6) - .4;
-      for (let i = 0; i < N; i++) {
-        if (!proj(PX[i], PY[i], PZ[i], P)) continue;
-        const x = P[0], y = P[1];
-        if (x < -4 || x > W + 4 || y < -4 || y > H + 4) continue;
-        const a = clamp(1.25 - P[2] / 6.5, .1, 1);
-        const d = PZ[i] - scanZ;
-        let type = PY[i] > .55 ? 1 : 0, s = clamp(2.3 - P[2] * .28, .7, 2.3) * DPR, aa = a;
-        if (d > -.4 && d < .06) { type = 2; aa = Math.min(1, a + .35) * (1 - Math.abs(d + .17) / .3); s *= 1.5; }
-        const lvl = clamp(Math.round(aa * (NB - 1)), 0, NB - 1);
-        buckets[type][lvl].push(x, y, s);
-      }
-      for (let type = 0; type < 3; type++) {
-        ctx.fillStyle = COLS[type];
-        for (let l = 0; l < NB; l++) {
-          const arr = buckets[type][l]; if (!arr.length) continue;
-          ctx.globalAlpha = (l + 1) / NB * (type === 0 ? .85 : 1);
-          for (let k = 0; k < arr.length; k += 3) { const s = arr[k + 2]; ctx.fillRect(arr[k] - s / 2, arr[k + 1] - s / 2, s, s); }
-        }
-      }
-      // route between the flags, walked in date order
-      const appear = i => reduce ? 1 : clamp((t - (1.1 + i * .5)) / .7, 0, 1);
-      const pts = FLAGS.map(f => proj(f.x, f.y + .01, f.z, Q) ? [Q[0], Q[1], Q[2]] : null);
-      if (pts.every(Boolean)) {
-        const routeP = reduce ? 1 : clamp((t - 1.1) / 1.6, 0, 1);
-        ctx.globalAlpha = .95; ctx.strokeStyle = '#FF3358'; ctx.lineWidth = 2 * DPR;
-        ctx.setLineDash([7 * DPR, 7 * DPR]); ctx.lineDashOffset = -t * 18 * DPR;
-        ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
-        const segs = pts.length - 1, upto = routeP * segs;
-        for (let i = 1; i <= segs; i++) {
-          const f = clamp(upto - (i - 1), 0, 1); if (f <= 0) break;
-          ctx.lineTo(pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f);
-        }
-        ctx.stroke(); ctx.setLineDash([]);
-      }
-      // flags
-      FLAGS.forEach((f, i) => {
-        const k = appear(i); if (k <= 0 || !pts[i]) return;
-        const e = 1 - Math.pow(1 - k, 3);
-        if (!proj(f.x, f.y + .22 * e, f.z, Q)) return;
-        const [bx, by] = pts[i], tx = Q[0], ty = Q[1], L = Math.hypot(tx - bx, ty - by);
-        const glow = ctx.createRadialGradient(bx, by, 0, bx, by, 34 * DPR);
-        glow.addColorStop(0, 'rgba(255,46,85,.55)'); glow.addColorStop(1, 'rgba(255,46,85,0)');
-        ctx.globalAlpha = e; ctx.fillStyle = glow; ctx.fillRect(bx - 34 * DPR, by - 34 * DPR, 68 * DPR, 68 * DPR);
-        ctx.globalAlpha = e; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2 * DPR;
-        ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(tx, ty); ctx.stroke();
-        pennant(tx, ty, L * .95, e);
-        ctx.globalAlpha = e;
-        ctx.beginPath(); ctx.arc(bx, by + 15 * DPR, 10 * DPR, 0, 6.29); ctx.fillStyle = '#0A1128'; ctx.fill();
-        ctx.lineWidth = 1.5 * DPR; ctx.strokeStyle = '#FF3358'; ctx.stroke();
-        ctx.fillStyle = '#FFFFFF'; ctx.font = `800 ${11 * DPR}px Anybody, system-ui, sans-serif`;
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(i + 1), bx, by + 15.5 * DPR);
-      });
-      ctx.globalAlpha = 1;
-    };
-    const loop = now => { draw(now); raf = (visible && !document.hidden) ? requestAnimationFrame(loop) : 0; };
-    const kick = () => { if (!raf && visible && !document.hidden && !reduce) raf = requestAnimationFrame(loop); };
-    size();
-    addEventListener('resize', () => { size(); if (reduce) draw(start + 9000); });
-    if (reduce) {
-      const paint = () => draw(start + 9000);
-      paint(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(paint);
-    } else {
-      if (hover) addEventListener('pointermove', e => { tYaw = (e.clientX / innerWidth - .5) * .35; tPitch = (e.clientY / innerHeight - .5) * .08; }, { passive: true });
-      addEventListener('scroll', () => { scrollP = clamp(scrollY / innerHeight, 0, 1); }, { passive: true });
-      if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; kick(); }).observe(cv);
-      document.addEventListener('visibilitychange', kick);
-      kick();
-    }
-  }
-
-  /* ---- Hero name: letters stretch in, then widen near the pointer ---- */
-  const nameEl = $('.name');
-  if (nameEl) {
-    const chars = [];
-    $$('.nl', nameEl).forEach(line => {
-      const text = line.textContent.trim(); line.textContent = '';
-      [...text].forEach(chr => {
-        if (chr === ' ') { line.appendChild(document.createTextNode(' ')); return; }
-        const s = document.createElement('span'); s.className = 'ch'; s.textContent = chr;
-        s.dataset.base = line.classList.contains('nl-1') ? 122 : 108;
-        line.appendChild(s); chars.push(s);
-      });
-    });
-    if (!reduce) {
-      chars.forEach((s, i) => {
-        s.classList.add('ch-in'); s.style.animationDelay = (.1 + i * .045) + 's';
-        s.addEventListener('animationend', () => s.classList.remove('ch-in'), { once: true });
-      });
-      if (hover) {
-        let px = -1e4, py = -1e4, pending = false;
-        const update = () => {
-          pending = false;
-          const rects = chars.map(c => c.getBoundingClientRect());
-          chars.forEach((c, i) => {
-            const r = rects[i], d = Math.hypot(px - (r.left + r.width / 2), py - (r.top + r.height / 2));
-            const k = Math.pow(clamp(1 - d / 240, 0, 1), 1.4), base = +c.dataset.base;
-            c.style.fontStretch = (base + (150 - base) * k).toFixed(1) + '%';
-          });
-        };
-        const hero = $('.hero');
-        hero.addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; if (!pending) { pending = true; requestAnimationFrame(update); } });
-        hero.addEventListener('pointerleave', () => { px = py = -1e4; requestAnimationFrame(update); });
-      }
-    }
-  }
-
   /* ---- Reveal on scroll, count-up numbers ---- */
   const countUp = el => {
     const n = +el.dataset.count; if (!n || reduce) { el.textContent = n || el.textContent; return; }
@@ -366,74 +196,46 @@
     $$('.rv').forEach(el => el.classList.add('in'));
   }
 
-  /* ---- Tilt + glare on cards, spotlight on bento tiles ---- */
+  /* ---- Glass: cards tilt toward the pointer, light follows it ---- */
   if (hover && !reduce) {
     let tilted = null;
     const reset = el => { if (el) { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); } };
+    const SHEEN = '.glass, .proj, .cert-card, .hc, .ctf-card';
     document.addEventListener('pointermove', e => {
-      const el = e.target.closest && e.target.closest('[data-tilt]');
+      if (!e.target.closest) return;
+      const el = e.target.closest('[data-tilt]');
       if (el !== tilted) { reset(tilted); tilted = el; }
       if (el) {
         const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        el.style.setProperty('--rx', ((.5 - y) * 5).toFixed(2) + 'deg');
-        el.style.setProperty('--ry', ((x - .5) * 7).toFixed(2) + 'deg');
-        el.style.setProperty('--gx', (x * 100).toFixed(1) + '%'); el.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+        const k = el.classList.contains('hc') ? 1.6 : 1;
+        el.style.setProperty('--rx', ((.5 - y) * 4 * k).toFixed(2) + 'deg');
+        el.style.setProperty('--ry', ((x - .5) * 5 * k).toFixed(2) + 'deg');
       }
-      const tile = e.target.closest && e.target.closest('.tile');
-      if (tile) { const r = tile.getBoundingClientRect(); tile.style.setProperty('--mx', (e.clientX - r.left) + 'px'); tile.style.setProperty('--my', (e.clientY - r.top) + 'px'); }
+      const s = e.target.closest(SHEEN);
+      if (s) { const r = s.getBoundingClientRect(); s.style.setProperty('--mx', (e.clientX - r.left) + 'px'); s.style.setProperty('--my', (e.clientY - r.top) + 'px'); }
     }, { passive: true });
   }
 
-  /* ---- Journey: pinned sideways scroll on large screens ---- */
-  const jSec = $('#journey'), jTrack = $('#jTrack'), jView = $('#jViewport'), jFill = $('#jFill'), jFlag = $('#jFlag');
-  if (jSec && jTrack && jView) {
-    let pin = false, jMax = 0;
-    const setRail = p => { if (jFill) jFill.style.transform = `scaleX(${p})`; if (jFlag) jFlag.style.left = `calc(${(p * 100).toFixed(2)}% - 2px)`; };
-    const jUpdate = () => {
-      if (pin) {
-        const p = clamp(-jSec.getBoundingClientRect().top / Math.max(1, jMax), 0, 1);
-        jTrack.style.transform = `translate3d(${(-p * jMax).toFixed(1)}px,0,0)`; setRail(p);
-      } else {
-        const max = jView.scrollWidth - jView.clientWidth; setRail(max > 0 ? jView.scrollLeft / max : 0);
-      }
-    };
-    const jLayout = () => {
-      pin = !reduce && innerWidth > 980 && innerHeight >= 640;
-      jSec.classList.toggle('pin', pin);
-      jTrack.style.transform = '';
-      // only pin when the whole route fits on screen; otherwise scroll it sideways
-      const sticky = $('.j-sticky', jSec);
-      if (pin && sticky && sticky.children.length) {
-        const k = sticky.children, need = k[k.length - 1].getBoundingClientRect().bottom - k[0].getBoundingClientRect().top + parseFloat(getComputedStyle(sticky).paddingTop) + 16;
-        if (need > innerHeight) { pin = false; jSec.classList.remove('pin'); }
-      }
-      if (pin) { jMax = Math.max(0, jTrack.scrollWidth - jView.clientWidth); jSec.style.height = (innerHeight + jMax) + 'px'; }
-      else jSec.style.height = '';
-      jUpdate();
-    };
-    jLayout();
-    addEventListener('resize', jLayout);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(jLayout);
-    addEventListener('scroll', () => { if (pin) jUpdate(); }, { passive: true });
-    jView.addEventListener('scroll', () => { if (!pin) jUpdate(); }, { passive: true });
-  }
+  /* ---- Journey: the line fills and dots light up as you scroll ---- */
+  const tl = $('#timeline'), tlFill = $('#tlFill'), tlItems = $$('.tl-item');
+  const onTl = () => {
+    if (!tl) return;
+    const r = tl.getBoundingClientRect(), mark = innerHeight * .6;
+    const p = clamp((mark - r.top) / Math.max(1, r.height), 0, 1);
+    if (tlFill) tlFill.style.transform = `scaleY(${p.toFixed(4)})`;
+    tlItems.forEach(li => li.classList.toggle('lit', li.getBoundingClientRect().top + 30 < mark));
+  };
 
-  /* ---- Scroll: header state and progress bar ---- */
+  /* ---- Scroll: header state and timeline ---- */
   const onScroll = () => {
     if (bar) bar.classList.toggle('scrolled', scrollY > 30);
-    if (prog) { const max = document.documentElement.scrollHeight - innerHeight; prog.style.transform = `scaleX(${max > 0 ? clamp(scrollY / max, 0, 1) : 0})`; }
+    onTl();
   };
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
 
   /* ---- Certificates: render, filter, lightbox ---- */
   const CAT_NAMES = { security: 'Security', ctf: 'CTF', tech: 'Tech', design: 'Design', leadership: 'Leadership', events: 'Events', experience: 'Experience', general: 'General' };
-  const PENNANT = '<svg class="pennant" aria-hidden="true"><use href="#i-pennant"/></svg>';
   const slug = c => String(c.image || c.title).split('/').pop().replace(/\.[a-z]+$/i, '').toLowerCase().replace(/[^a-z0-9-]+/g, '-');
-  // CTF certificates are the numbered flags in the hero, oldest first.
-  // The hero draws 4 flags; a CTF beyond that simply gets no flag label.
-  const MAP_FLAGS = 4;
-  const FLAG_NO = new Map(CERTIFICATES.filter(c => c.category === 'ctf')
-    .sort((a, b) => String(a.issued).localeCompare(String(b.issued))).slice(0, MAP_FLAGS).map((c, i) => [c, i + 1]));
   const grid = $('#certGrid'), LIMIT = 6;
   let certFilter = 'all', showAll = false;
 
@@ -465,16 +267,15 @@
       card.setAttribute('data-tilt', '');
       if (!showAll && i >= LIMIT) card.hidden = true;
       const img = safeUrl(c.image), url = safeUrl(c.verify), drive = safeUrl(c.drive);
-      const flag = FLAG_NO.get(c);
       card.innerHTML =
         (img ? `<button class="cert-frame" type="button" aria-label="Enlarge the ${esc(c.title)} certificate"><img src="${esc(img)}" alt="${esc(c.title)} certificate issued by ${esc(plain(c.issuer))}" loading="lazy" decoding="async" width="1600" height="1200"><span class="zoom" aria-hidden="true">Enlarge</span></button>` : '') +
         `<div class="cert-body">
-          <p class="cert-meta"><span class="cat">${esc(CAT_NAMES[c.category] || 'Certificate')}</span>${c.date ? `<span>${esc(c.date)}</span>` : ''}${flag ? `<span class="flagno">${PENNANT}Flag ${flag}</span>` : ''}</p>
+          <p class="cert-meta"><span class="cat">${esc(CAT_NAMES[c.category] || 'Certificate')}</span>${c.date ? `<span>${esc(c.date)}</span>` : ''}</p>
           <h3>${esc(c.title)}</h3>
           <p class="by">${esc(plain(c.issuer))}</p>
           ${c.id ? `<p class="cid">Credential ID <code>${esc(c.id)}</code></p>` : ''}
           <div class="cert-actions">
-            ${drive ? `<a class="btn btn-hot btn-sm" href="${esc(drive)}" target="_blank" rel="noopener noreferrer" aria-label="Verify ${esc(c.title)} on Google Drive (opens in a new tab)">Verify on Google Drive</a>` : ''}
+            ${drive ? `<a class="btn btn-solid btn-sm" href="${esc(drive)}" target="_blank" rel="noopener noreferrer" aria-label="Verify ${esc(c.title)} on Google Drive (opens in a new tab)">Verify on Google Drive</a>` : ''}
             ${url ? `<a class="btn btn-glass btn-sm" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(c.verifyLabel || 'Verify on issuer site')}</a>` : ''}
             ${img ? `<button class="textbtn" type="button" data-view>Enlarge</button>` : ''}
           </div>
@@ -508,8 +309,8 @@
   const more = $('#certMore'); if (more) more.addEventListener('click', () => { showAll = true; renderCerts(); });
   renderCerts();
 
-  // Hero flag list: jump to that CTF's certificate card
-  $$('.flags-list a[data-cert]').forEach(a => a.addEventListener('click', e => {
+  // CTF cards: jump to that competition's certificate
+  $$('.ctf-list a[data-cert]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
     setCertFilter('ctf');
     const card = document.getElementById('cert-' + a.dataset.cert);
@@ -518,7 +319,6 @@
     card.classList.add('flash'); setTimeout(() => card.classList.remove('flash'), 2400);
     const btn = card.querySelector('.cert-frame'); if (btn) btn.focus({ preventScroll: true });
   }));
-
   /* ---- Terminal ---- */
   const out = $('#termOut'), form = $('#termForm'), input = $('#termInput');
   if (out && form && input) {
@@ -528,7 +328,7 @@
       whatsapp: 'https://wa.me/9779826599812', email: 'mailto:contact@budhasushant.com.np', bugv: 'https://bugv.io/', techaxis: 'https://techaxis.com.np/'
     };
     const link = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(text || href)}</a>`;
-    const SECTIONS = ['about', 'journey', 'experience', 'work', 'skills', 'certificates', 'terminal', 'now', 'contact'];
+    const SECTIONS = ['ctf', 'about', 'journey', 'experience', 'work', 'skills', 'certificates', 'terminal', 'now', 'contact'];
     const XP = [
       ['Sep 2026 – now', 'President, LBEF Entrepreneur Club'], ['current', 'Student Ambassador, BugV'], ['Jun 2026 – now', 'Student Partner, TechAxis'],
       ['Apr 2026 – now', 'Social Media Manager, Leo Club of Samarpan LBEF'], ['Apr – Jul 2026', 'General Member, Code for Change'],
@@ -551,6 +351,7 @@
   <span class="ok">socials</span>      social links
   <span class="ok">open</span> &lt;name&gt;  linkedin · instagram · facebook · whatsapp · email
   <span class="ok">ls</span> / <span class="ok">cd</span> &lt;section&gt;  jump around this page
+  <span class="ok">theme</span>        switch dark / light mode
   <span class="ok">date</span>  <span class="ok">history</span>  <span class="ok">echo</span>  <span class="ok">clear</span>`,
       whoami: () => `<span class="hd">Sushant Budha Chhetri</span>
 Cybersecurity Student · BSc IT in Cyber Security @ APU / APIIT
@@ -606,6 +407,12 @@ Official website for the Nepalgunj IT Students Community, with a member login po
         ? `<span class="ok">[sudo] access granted.</span> Great choice. Reach me at ${link('mailto:contact@budhasushant.com.np?subject=Let%27s%20work%20together', 'contact@budhasushant.com.np')}`
         : `<span class="warn">sushant is not in the sudoers file.</span> This incident will be reported.`,
       echo: args => esc(args.join(' ')),
+      theme: () => {
+        const b = document.getElementById('themeBtn');
+        const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        if (b) setTimeout(() => b.click(), 60);
+        return `<span class="mut">switching to</span> ${next} mode`;
+      },
       open: args => { const k = (args[0] || '').toLowerCase(); return LINKS[k] ? `Open ${esc(k)}: ${link(LINKS[k])}` : `<span class="err">open: unknown target</span> <span class="mut">try: linkedin, instagram, facebook, whatsapp, email</span>`; },
       cd: args => {
         const t = (args[0] || '').replace(/\/$/, '').toLowerCase();
