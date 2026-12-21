@@ -1,0 +1,4 @@
+Contact: mailto:contact@budhasushant.com.np
+Expires: 2027-12-20T00:00:00.000Z
+Preferred-Languages: en, ne
+Canonical: https://www.budhasushant.com.np/.well-known/security.txt
