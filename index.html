@@ -1052,7 +1052,8 @@
         <div class="head rv">
           <p class="label"><em>06</em> Certificates</p>
           <h2 id="cert-title">Certificates <span class="g">&amp; credentials.</span></h2>
-          <p>Each certificate is shown in full. Click one to enlarge it, or use Verify to check it on the issuer's site.
+          <p>Newest first. Each certificate is shown in full: click one to enlarge it, use <b>Verify on Google Drive</b>
+            to open the original, or check it on the issuer's own site where one is available.
           </p>
         </div>
         <div class="cert-bar rv">
@@ -1083,11 +1084,18 @@
             <h3 id="lbTitle"></h3>
             <p id="lbBy"></p>
           </div>
-          <a class="verify" id="lbVerify" href="#" target="_blank" rel="noopener noreferrer">Verify credential <svg
+          <div class="cert-actions">
+            <a class="verify" id="lbDrive" href="#" target="_blank" rel="noopener noreferrer">Verify on Google Drive <svg
               viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
               stroke-linejoin="round" aria-hidden="true">
               <path d="M7 17L17 7M8 7h9v9" />
             </svg></a>
+            <a class="viewbtn" id="lbVerify" href="#" target="_blank" rel="noopener noreferrer">Verify on issuer site <svg
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7M8 7h9v9" />
+            </svg></a>
+          </div>
         </div>
       </div>
       <button class="lb-close" type="button" id="lbClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none"

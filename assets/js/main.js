@@ -5,47 +5,87 @@
   const NOW = new Date();
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   /* =====================================================================
-     CERTIFICATES: add one object per certificate.
+     CERTIFICATES: add one object per certificate. The list is sorted
+     newest first automatically (by "issued"), so order here does not matter.
        title     certificate name
        issuer    who issued it (e.g. "Google · Coursera")
-       date      e.g. "Aug 2025" (optional)
-       category  "security" | "tech" | "design" | "leadership" | "events" | "general"
-       image     path to the certificate image, e.g. "assets/certs/play-it-safe.jpg"
-                 (shown in full at its real proportions; JPG/PNG/WebP)
-       verify    link to verify it (Coursera/Credly/issuer URL) (optional)
-       verifyLabel  button text (optional, default "Verify")
+       issued    issue date as YYYY-MM-DD (used for newest-first sorting)
+       date      date shown on the card, e.g. "Aug 2025" (optional)
+       category  "security" | "ctf" | "tech" | "design" | "leadership" | "events" | "experience" | "general"
+       image     path to the certificate image (JPG), e.g. "assets/certs/play-it-safe.jpg"
+                 (shown in full at its real proportions)
+       drive     Google Drive link to the full-size JPEG ("Anyone with the link" can view)
+       verify    issuer's own verification page (optional)
+       verifyLabel  text for the issuer button (optional, default "Verify on issuer site")
        id        credential ID (optional)
      ===================================================================== */
   const CERTIFICATES = [
     {
-      title: 'Google Cybersecurity', issuer: 'Google · Coursera', date: 'Aug 2025', category: 'security',
-      image: './assets/certs/google_cs_certificate.jpg', verify: 'https://coursera.org/share/5b21885d1e7ebfc5c92f950aac5b611b'
+      title: 'HackTheWeb CTF 2026', issuer: 'Peshawar Pentesters', issued: '2026-12-05', date: '05 Dec 2026', category: 'ctf',
+      image: 'assets/certs/hacktheweb-ctf-2026.jpg', id: 'HTW26-XP8Z-38Z2',
+      drive: 'https://drive.google.com/file/d/11zzSK3uwGODayhODhgnzjj_q31R2r2Dg/view?usp=sharing',
+      verify: 'https://peshawarpentesters.org/verify', verifyLabel: 'Verify on issuer site'
     },
     {
-      title: 'Google Cybersecurity', issuer: 'EC - Council', date: '27th Oct 2026', category: 'security',
-      image: './assets/certs/EC-COUNCIL.png', verify: 'https://drive.google.com/file/d/1vviz-wsXejwfzhvoTAjidETClXgr18eR/view?usp=sharing'
+      title: 'Hackerverse CTF: AI Red Teaming', issuer: 'EC-Council · Hackerverse', issued: '2026-10-27', date: '27 Oct 2026', category: 'ctf',
+      image: 'assets/certs/hackerverse-ctf-ai-red-teaming.jpg', id: '2954',
+      drive: 'https://drive.google.com/file/d/1UL1FufA0wU2sQGrV9oCZ_Xl3MdjiP05k/view?usp=sharing'
     },
     {
-      title: '111 Days of Learning for Challenge', issuer: 'Code for Change', date: '', image: './assets/certs/111days.jpeg', category: 'Appreciation',
-      verify: 'https://drive.google.com/file/d/17hA0r_f_QlcvvgT9OIx-zGbUNpvdmGLe/view?usp=sharing', verifyLabel: 'Verify credential'
+      title: 'BlackOut Sector CTF: Origin', issuer: 'CodexSec · Capture The Flag Division', issued: '2026-10-20', date: '20 Oct 2026', category: 'ctf',
+      image: 'assets/certs/codexsec-blackout-sector-ctf.jpg', id: 'CDX-OFF-2026-745769',
+      drive: 'https://drive.google.com/file/d/1FWV2iExlEaGOX9Sbd9Dl3-UOMB9qmORC/view?usp=sharing',
+      verify: 'https://events.codexseclabs.com/certificates/verify/?cert_num=CDX-OFF-2026-745769', verifyLabel: 'Verify on CodexSec'
     },
     {
-      title: 'CTF Champion', issuer: 'Listed on my LinkedIn profile', date: '', category: 'Certificate', image: './assets/certs/ctf.jpg',
-      verify: 'https://drive.google.com/file/d/15IfdbA4H43axq9pV3nQU5t0xuokX0iAB/view?usp=sharing', verifyLabel: 'View on LinkedIn'
+      title: 'Nepal Youth Entrepreneurship Summit (NYES 2026): Delegate', issuer: 'Nepal Business Institute · CBFIN', issued: '2026-10-09', date: '09 Oct 2026', category: 'events',
+      image: 'assets/certs/nyes-2026-delegate.jpg',
+      drive: 'https://drive.google.com/file/d/1g59tV5UiKLzQp9lP7hXuNPi7mr7OoPiq/view?usp=sharing'
     },
     {
-      title: 'Graphic Design & Digital Marketing', issuer: 'WOW Academy', date: 'Aug 23rd 2023 - Aug 25th 2024', category: 'Certificate', image: './assets/certs/wom.jpg',
-      verify: 'https://drive.google.com/file/d/1rDgm4lkxCNAILCgHkD6mHRoxRhc0O-BB/view?usp=sharing', verifyLabel: 'View on Google Drive'
+      title: 'Ethical Hacking & Web Application Penetration Testing', issuer: 'Global Cybersecurity Community Forum (GCCF) · LBEF College', issued: '2026-09-19', date: 'Sep 2026', category: 'security',
+      image: 'assets/certs/ethical-hacking-web-app-pentesting.jpg',
+      drive: 'https://drive.google.com/file/d/1PJAhMwC_jXgS0T8chAsVFykD7fsZvJTC/view?usp=sharing'
     },
     {
-      title: 'Work Experience', issuer: 'General Technology Pvt.Ltd.', date: 'Oct 2023 - Jun 2024', category: 'Experience', image: './assets/certs/experience.jpg',
-      verify: 'https://drive.google.com/file/d/1DllKi02LQ5f7VdoVHns8iusfE4QYEUeh/view?usp=sharing', verifyLabel: 'View on Google Drive'
+      title: 'Google Cybersecurity Professional Certificate', issuer: 'Google · Coursera', issued: '2026-08-18', date: '18 Aug 2026', category: 'security',
+      image: 'assets/certs/google-cybersecurity.jpg',
+      drive: 'https://drive.google.com/file/d/1VxainhbDX-IL6q6OsmutlqiZXqgbuwAu/view?usp=sharing',
+      verify: 'https://coursera.org/share/5b21885d1e7ebfc5c92f950aac5b611b', verifyLabel: 'Verify on Coursera'
     },
     {
-      title: 'Work Experience', issuer: 'General Technology Pvt.Ltd.', date: 'Oct 2023 - Jun 2024', category: 'Certificate', image: './assets/certs/2days.png',
-      verify: 'https://drive.google.com/file/d/1XyvTTIWcGXFKEhJNOsLkEoOh53kPaCrR/view?usp=sharing', verifyLabel: 'View on Google Drive'
+      title: '111 Days of Learning for Change', issuer: 'Code for Change Kathmandu', issued: '2026-08-09', date: '', category: 'tech',
+      image: 'assets/certs/111-days-of-learning.jpg',
+      drive: 'https://drive.google.com/file/d/1t45lDz2HNlxWM9e4D7aZ-1IwrW4Mu9Nz/view?usp=sharing'
+    },
+    {
+      title: 'LBEF CTF Competition 2026: First Position', issuer: 'LBEF Cyber Security Club · LBEF College', issued: '2026-05-29', date: '28–29 May 2026', category: 'ctf',
+      image: 'assets/certs/lbef-ctf-2026-first-position.jpg',
+      drive: 'https://drive.google.com/file/d/1s0pVcU2lmspgCRBkySdyXO7S5pAR3Ykm/view?usp=sharing'
+    },
+    {
+      title: 'Android Bug Bounty Hunting: Hunt Like a Rat', issuer: 'EC-Council · CodeRed', issued: '2025-12-27', date: '27 Dec 2025', category: 'security',
+      image: 'assets/certs/codered-android-bug-bounty.jpg', id: '461766',
+      drive: 'https://drive.google.com/file/d/1BTWz_ZzAACU6fcNrnojVjEg4_JzJl5vD/view?usp=sharing'
+    },
+    {
+      title: 'Graphic Design & Digital Marketing', issuer: 'WoM Academy', issued: '2024-08-27', date: '23–25 Aug 2024', category: 'design',
+      image: 'assets/certs/wom-graphic-design-digital-marketing.jpg',
+      drive: 'https://drive.google.com/file/d/1tvwlaxBb-4aaZy6h-QqJKGkAhTKK1lTJ/view?usp=sharing'
+    },
+    {
+      title: 'Web Development with Django: 2-Day Workshop', issuer: 'Code for Change Kathmandu · Code for Change Chitwan', issued: '2024-06-29', date: '28–29 Jun 2024', category: 'tech',
+      image: 'assets/certs/django-web-development-workshop.jpg',
+      drive: 'https://drive.google.com/file/d/1Uj9HbyljYPtvdGt3aJMPHDXL11XVD-M7/view?usp=sharing'
+    },
+    {
+      title: 'Experience Letter: Team Lead, Digitisation Project', issuer: 'General Technology Pvt. Ltd.', issued: '2024-06-25', date: 'Oct 2023 – Jun 2024', category: 'experience',
+      image: 'assets/certs/gentech-experience-letter.jpg',
+      drive: 'https://drive.google.com/file/d/1rXhBql86aOmGp3Q_w7GnaNLzYYWFowEY/view?usp=sharing'
     }
   ];
+  // Newest first, whatever order the entries above are written in.
+  CERTIFICATES.sort((a, b) => String(b.issued || '').localeCompare(String(a.issued || '')));
 
   $$('[data-year]').forEach(el => { el.textContent = NOW.getFullYear(); });
 
@@ -171,9 +211,10 @@
   const yrs = $('#yrs'); if (yrs) yrs.textContent = Math.floor((months({ y: 2022, m: 7 }, nowYM) - 1) / 12) + '+';
 
   /* ---- Certificates: render, filter, lightbox ---- */
-  const CAT_NAMES = { security: 'Security', tech: 'Tech', design: 'Design', leadership: 'Leadership', events: 'Events', general: 'General' };
+  const CAT_NAMES = { security: 'Security', ctf: 'CTF', tech: 'Tech', design: 'Design', leadership: 'Leadership', events: 'Events', experience: 'Experience', general: 'General' };
   const ICONS = {
     security: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>',
+    ctf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>',
     events: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/><circle cx="12" cy="12" r="3"/></svg>',
     other: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/></svg>'
   };
@@ -188,8 +229,10 @@
     if (!lb || typeof lb.showModal !== 'function') { if (c.image) window.location.href = c.image; return; }
     $('#lbImg').src = c.image; $('#lbImg').alt = `${c.title} certificate`;
     $('#lbTitle').textContent = c.title; $('#lbBy').textContent = [c.issuer, c.date].filter(Boolean).join(' · ');
-    const v = $('#lbVerify'); const url = safeUrl(c.verify);
-    v.hidden = !url; if (url) { v.href = url; v.firstChild.textContent = (c.verifyLabel || 'Verify credential') + ' '; }
+    const d = $('#lbDrive'), dUrl = safeUrl(c.drive);
+    if (d) { d.hidden = !dUrl; if (dUrl) d.href = dUrl; }
+    const v = $('#lbVerify'), url = safeUrl(c.verify);
+    if (v) { v.hidden = !url; if (url) { v.href = url; v.firstChild.textContent = (c.verifyLabel || 'Verify on issuer site') + ' '; } }
     lb.showModal();
   };
   if (lb) {
@@ -206,7 +249,7 @@
       if (!showAll && i >= LIMIT) card.hidden = true;
       const cat = CAT_NAMES[c.category] || 'Certificate';
       const icon = ICONS[c.category] || ICONS.other;
-      const img = safeUrl(c.image), url = safeUrl(c.verify);
+      const img = safeUrl(c.image), url = safeUrl(c.verify), drive = safeUrl(c.drive);
       const frame = img
         ? `<button class="cert-frame" type="button" aria-label="Enlarge the ${esc(c.title)} certificate"><span class="cert-box"><img src="${esc(img)}" alt="${esc(c.title)} certificate issued by ${esc(c.issuer)}" loading="lazy" decoding="async"></span><span class="zoom">${EYE}Enlarge</span></button>`
         : `<div class="cert-frame"><div class="cert-ph"><span class="ci${c.category === 'events' ? ' amber' : ''}" aria-hidden="true">${icon}</span><b>${esc(c.title)}</b><small>${esc(cat)}</small></div></div>`;
@@ -217,7 +260,8 @@
           <p class="by">${esc(c.issuer)}</p>
           ${c.id ? `<p class="cid">Credential ID: ${esc(c.id)}</p>` : ''}
           <div class="cert-actions">
-            ${url ? `<a class="verify" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(c.verifyLabel || 'Verify credential')} ${ARROW}</a>` : ''}
+            ${drive ? `<a class="verify" href="${esc(drive)}" target="_blank" rel="noopener noreferrer" aria-label="Verify ${esc(c.title)} on Google Drive (opens in a new tab)">Verify on Google Drive ${ARROW}</a>` : ''}
+            ${url ? `<a class="viewbtn" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(c.verifyLabel || 'Verify on issuer site')} ${ARROW}</a>` : ''}
             ${img ? `<button class="viewbtn" type="button" data-view>${EYE}Enlarge</button>` : ''}
           </div>
         </div>`;
