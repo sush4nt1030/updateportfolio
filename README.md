@@ -1,19 +1,29 @@
-# budhasushant.com.np · Portfolio v8
+# budhasushant.com.np · Portfolio v10 "Glass"
 
 Personal portfolio for **Sushant Budha Chhetri**, cybersecurity student (BSc IT in Cyber Security, APU / APIIT).
 Plain HTML, CSS and JavaScript. No framework, no build step, no tracking.
 
-The design is an expedition map: snow-white paper, navy type, contour lines and crimson pennants
-(the shape of Nepal's flag). The hero map plants one numbered flag for each CTF certificate, joined by a
-route in date order. Type is Archivo (one family, wide for headings); IBM Plex Mono is used only in the
-terminal and for credential IDs.
+The design is frosted glass over a soft blue, violet and cyan glow. Text stays plain white (dark mode)
+or near-black (light mode). Headings and body use Plus Jakarta Sans; JetBrains Mono is used in the
+terminal, dates and credential IDs. Cards tilt slightly toward the mouse and a soft light follows the
+pointer across glass panels. The Journey line fills as you scroll.
+
+**Dark and light mode:** the round button in the header switches between them. The new mode spreads
+out from the button as a circle (in browsers with View Transitions). The choice is saved in the
+browser (`localStorage` key `theme`); first-time visitors get their system setting.
+`assets/js/theme.js` sets the mode before the page paints, so it never flashes the wrong colours.
+The terminal also understands `theme`.
+
+Everything moving respects "reduce motion": the glow stays still, nothing slides in, and the mode
+switches without the circle.
 
 ## Files
 
 ```
-index.html                 The whole page (the hero map SVG is inside it)
+index.html                 The whole page
 assets/css/style.css       Styles
-assets/js/main.js          CERTIFICATES list (top of file), terminal, filters, clock, menu
+assets/js/main.js          CERTIFICATES list (top of file), theme switch, terminal, filters, clock, menu
+assets/js/theme.js         Picks dark or light mode before the page paints (keep it in <head>)
 assets/certs/              Certificate images (JPG, newest first via the "issued" date)
 cv/                        Your resume PDF (the Resume buttons download it)
 favicon.svg, og-image.jpg  Tab icon and social share preview (1200×630)
@@ -53,14 +63,14 @@ CNAME                      Custom domain for GitHub Pages (www.budhasushant.com.
 - The counter ("11 certificates and 1 event") updates by itself.
 - Then change the `?v=` date on the CSS and JS links (see "Other edits").
 
-### CTF certificates and the hero map
+### CTF competitions
 
-The map in the hero has 4 flags, one per CTF certificate, numbered oldest first. Each CTF card says
-"Flag N on the map", worked out from the dates. A fifth CTF certificate still shows up in the
-certificate list, but gets no flag label until a fifth flag is drawn on the map. To add one, copy a
-`<g class="flag f4" …>` line inside `<svg class="topo">` in `index.html`, change its `translate(x y)`
-position, number and class (`f5`), extend the route path (`d="M262 915 L…"`, in both places) to the
-new position, and add a row to the map key list (`<ol class="key-list">`) underneath.
+The "Four capture-the-flag competitions" section under the hero is a list in `index.html`
+(`<ol class="ctf-list">`). Each `<li class="ctf-card">` has a **View certificate** link with
+`data-cert="…"` set to the certificate image's file name without `.jpg`; clicking it filters the
+certificates to CTF and highlights that card. To add a competition, copy one `<li class="ctf-card">`,
+change the text and `data-cert`, and add `win` to the class for a podium finish (gold outline).
+Update the heading and the "CTFs in 2026" number in the hero (`data-count`) to match.
 
 ## Hosting (GitHub Pages + Cloudflare)
 
@@ -78,15 +88,19 @@ The site is published by GitHub Pages from the `main` branch, with Cloudflare in
 ## Other edits
 
 - **After changing `main.js` or `style.css`** (adding a certificate, for example), change the version in
-  `?v=2026-12-21.2` on their two links in `index.html` and on the stylesheet link in `404.html`
+  `?v=2026-12-21.4` on the CSS, `main.js` and `theme.js` links in `index.html`, and on the CSS and `theme.js` links in `404.html`
   (e.g. to today's date). Cloudflare tells browsers to keep these files for 4 hours, so without a new
   `?v=` visitors keep seeing the old version.
 - **Resume:** replace `cv/Sushant-Budha-Chhetri-CV.pdf` (keep the file name).
-- **New role:** copy a `<details>` block in the EXPERIENCE section (`<div class="roles">`); set
+- **New role:** copy a `<details class="role">` block in the EXPERIENCE section (`<div class="roles">`); set
   `data-start` / `data-end` (`present` works). Dates and durations are filled in automatically.
 - **New journey step:** copy an `<li>` inside a year's `<ul>` in the JOURNEY section, or a whole
-  `<li class="stage">` for a new year. Move `class="stage now"` to the newest year.
-- **New project:** copy an `<article class="project" data-cat="security|web|design">` block in WORK.
+  `<li class="tl-item">` for a new year (before the dashed "Next" item). Move `tl-now` to the newest year.
+- **New project:** copy an `<article class="proj" data-cat="security|web|design" data-tilt>` block in WORK.
+  Its picture at the top is a small HTML drawing inside `<div class="art …">`; copy one from another project.
+- **Glass cards in the hero** ("CTFs in 2026", certificates, experience): they are the three `<a class="hc">`
+  in `.hero-cards`. Edit the CTF number in `data-count`; the certificate count and years of experience are
+  filled in automatically.
 - **Terminal answers:** edit the `C = { ... }` commands in `assets/js/main.js` (e.g. `whoami`, `projects`, `nisc`).
 - **No inline styles:** the Content Security Policy blocks `style="…"` attributes and `<style>` tags,
   so put all styling in `assets/css/style.css`.

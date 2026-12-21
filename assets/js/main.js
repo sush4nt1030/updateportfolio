@@ -86,26 +86,61 @@
   ];
   // Newest first, whatever order the entries above are written in.
   CERTIFICATES.sort((a, b) => String(b.issued || '').localeCompare(String(a.issued || '')));
-
+  document.documentElement.classList.add('js');
   const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const safeUrl = u => (/^(https?:|mailto:|tel:)/i.test(u || '') || /^[\w./-]+$/.test(u || '')) ? u : '';
   // "Google · Coursera" reads as "Google, Coursera" on the page
   const plain = s => String(s || '').replace(/\s*·\s*/g, ', ');
+  const hover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
   $$('[data-year]').forEach(el => { el.textContent = NOW.getFullYear(); });
 
-  /* ---- Header: border once scrolled, mobile menu ---- */
-  const bar = $('#top-bar'), menuBtn = $('#menuBtn');
+  /* ---- Dark / light mode ---- */
+  const root = document.documentElement, themeBtn = $('#themeBtn');
+  const themeMeta = $('meta[name="theme-color"]');
+  const applyTheme = t => {
+    root.setAttribute('data-theme', t);
+    if (themeMeta) themeMeta.setAttribute('content', t === 'light' ? '#F5F6FA' : '#07080F');
+    if (themeBtn) {
+      themeBtn.setAttribute('aria-pressed', String(t === 'light'));
+      themeBtn.setAttribute('aria-label', t === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
+      themeBtn.title = t === 'light' ? 'Dark mode' : 'Light mode';
+    }
+  };
+  applyTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+  if (themeBtn) themeBtn.addEventListener('click', e => {
+    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    try { localStorage.setItem('theme', next); } catch (err) { /* storage blocked */ }
+    if (reduce || !document.startViewTransition) { applyTheme(next); return; }
+    // the new theme grows out of the button as a circle
+    const r = themeBtn.getBoundingClientRect();
+    const x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2;
+    const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const vt = document.startViewTransition(() => applyTheme(next));
+    vt.ready.then(() => {
+      root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${R}px at ${x}px ${y}px)`] },
+        { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)', pseudoElement: '::view-transition-new(root)' });
+    }).catch(() => {});
+  });
+  // follow the system setting until the visitor picks one
+  try {
+    const mq = matchMedia('(prefers-color-scheme: light)');
+    mq.addEventListener('change', ev => { let saved = null; try { saved = localStorage.getItem('theme'); } catch (err) { /* */ } if (!saved) applyTheme(ev.matches ? 'light' : 'dark'); });
+  } catch (err) { /* old browser */ }
+
+  /* ---- Header: menu and scrolled state ---- */
+  const bar = $('#topBar'), menuBtn = $('#menuBtn');
   const setMenu = open => {
+    if (!bar || !menuBtn) return;
     bar.classList.toggle('open', open);
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   };
-  menuBtn.addEventListener('click', () => setMenu(!bar.classList.contains('open')));
+  if (menuBtn) menuBtn.addEventListener('click', () => setMenu(!bar.classList.contains('open')));
   $$('#nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && bar.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
-  const onScroll = () => bar.classList.toggle('scrolled', scrollY > 8);
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && bar && bar.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+  document.addEventListener('click', e => { if (bar && bar.classList.contains('open') && !bar.contains(e.target)) setMenu(false); });
 
   /* ---- Kathmandu clock and today's date ---- */
   const clocks = $$('[data-clock]'), today = $('#today');
@@ -127,23 +162,80 @@
   const fmt = d => `${MONTHS[d.m - 1]} ${d.y}`;
   const months = (a, b) => (b.y - a.y) * 12 + (b.m - a.m) + 1;
   const dur = n => { const y = Math.floor(n / 12), m = n % 12, p = []; if (y) p.push(`${y} yr${y > 1 ? 's' : ''}`); if (m) p.push(`${m} mo${m > 1 ? 's' : ''}`); return p.join(' ') || '1 mo'; };
-  $$('.roles details[data-start]').forEach(d => {
+  $$('.role[data-start]').forEach(d => {
     const w = d.querySelector('[data-when]'); if (!w) return;
     const s = ym(d.dataset.start), present = d.dataset.end === 'present', e = present ? nowYM : ym(d.dataset.end);
     w.textContent = `${fmt(s)} – ${present ? 'Present' : fmt(e)}`;
     const b = document.createElement('b'); b.textContent = dur(Math.max(1, months(s, e))); w.appendChild(b);
   });
-  const yrs = $('#yrs'); if (yrs) yrs.textContent = Math.floor((months({ y: 2022, m: 7 }, nowYM) - 1) / 12) + '+';
+  const years = Math.floor((months({ y: 2022, m: 7 }, nowYM) - 1) / 12);
+  const yrs = $('#yrs'); if (yrs) yrs.textContent = years + '+';
+  const statYrs = $('#statYrs'); if (statYrs) { statYrs.dataset.count = years; statYrs.textContent = years; }
+  const nCerts = CERTIFICATES.filter(c => c.category !== 'events').length;
+  const statCerts = $('#statCerts'); if (statCerts) { statCerts.dataset.count = nCerts; statCerts.textContent = nCerts; }
+
+  /* ---- Reveal on scroll, count-up numbers ---- */
+  const countUp = el => {
+    const n = +el.dataset.count; if (!n || reduce) { el.textContent = n || el.textContent; return; }
+    const t0 = performance.now(), D = 1300;
+    const step = now => { const p = clamp((now - t0) / D, 0, 1); el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  if ('IntersectionObserver' in window && !reduce) {
+    const groups = new Map();
+    $$('.rv').forEach(el => { const p = el.parentElement, i = groups.get(p) || 0; groups.set(p, i + 1); el.style.transitionDelay = Math.min(i, 6) * 70 + 'ms'; });
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in'); io.unobserve(e.target);
+      setTimeout(() => { e.target.style.transitionDelay = ''; }, 1200);
+    }), { rootMargin: '0px 0px -8% 0px' });
+    $$('.rv').forEach(el => io.observe(el));
+    const co = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { countUp(e.target); co.unobserve(e.target); } }), { threshold: .6 });
+    $$('[data-count]').forEach(el => { el.textContent = '0'; co.observe(el); });
+  } else {
+    $$('.rv').forEach(el => el.classList.add('in'));
+  }
+
+  /* ---- Glass: cards tilt toward the pointer, light follows it ---- */
+  if (hover && !reduce) {
+    let tilted = null;
+    const reset = el => { if (el) { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); } };
+    const SHEEN = '.glass, .proj, .cert-card, .hc, .ctf-card';
+    document.addEventListener('pointermove', e => {
+      if (!e.target.closest) return;
+      const el = e.target.closest('[data-tilt]');
+      if (el !== tilted) { reset(tilted); tilted = el; }
+      if (el) {
+        const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        const k = el.classList.contains('hc') ? 1.6 : 1;
+        el.style.setProperty('--rx', ((.5 - y) * 4 * k).toFixed(2) + 'deg');
+        el.style.setProperty('--ry', ((x - .5) * 5 * k).toFixed(2) + 'deg');
+      }
+      const s = e.target.closest(SHEEN);
+      if (s) { const r = s.getBoundingClientRect(); s.style.setProperty('--mx', (e.clientX - r.left) + 'px'); s.style.setProperty('--my', (e.clientY - r.top) + 'px'); }
+    }, { passive: true });
+  }
+
+  /* ---- Journey: the line fills and dots light up as you scroll ---- */
+  const tl = $('#timeline'), tlFill = $('#tlFill'), tlItems = $$('.tl-item');
+  const onTl = () => {
+    if (!tl) return;
+    const r = tl.getBoundingClientRect(), mark = innerHeight * .6;
+    const p = clamp((mark - r.top) / Math.max(1, r.height), 0, 1);
+    if (tlFill) tlFill.style.transform = `scaleY(${p.toFixed(4)})`;
+    tlItems.forEach(li => li.classList.toggle('lit', li.getBoundingClientRect().top + 30 < mark));
+  };
+
+  /* ---- Scroll: header state and timeline ---- */
+  const onScroll = () => {
+    if (bar) bar.classList.toggle('scrolled', scrollY > 30);
+    onTl();
+  };
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
 
   /* ---- Certificates: render, filter, lightbox ---- */
   const CAT_NAMES = { security: 'Security', ctf: 'CTF', tech: 'Tech', design: 'Design', leadership: 'Leadership', events: 'Events', experience: 'Experience', general: 'General' };
-  const PENNANT = '<svg class="pennant" viewBox="0 0 30 50" aria-hidden="true"><path d="M3 48V2l24 17H12l15 19H3z"/></svg>';
   const slug = c => String(c.image || c.title).split('/').pop().replace(/\.[a-z]+$/i, '').toLowerCase().replace(/[^a-z0-9-]+/g, '-');
-  // CTF certificates are the numbered flags on the hero map, oldest first.
-  // A CTF beyond the flags drawn in index.html simply gets no flag label.
-  const MAP_FLAGS = $$('.topo .flag').length;
-  const FLAG_NO = new Map(CERTIFICATES.filter(c => c.category === 'ctf')
-    .sort((a, b) => String(a.issued).localeCompare(String(b.issued))).slice(0, MAP_FLAGS).map((c, i) => [c, i + 1]));
   const grid = $('#certGrid'), LIMIT = 6;
   let certFilter = 'all', showAll = false;
 
@@ -170,21 +262,21 @@
     const list = CERTIFICATES.filter(c => certFilter === 'all' || c.category === certFilter);
     list.forEach((c, i) => {
       const card = document.createElement('article');
-      card.className = 'cert-card';
+      card.className = 'cert-card' + (c.category === 'ctf' ? ' ctf' : '');
       card.id = 'cert-' + slug(c);
+      card.setAttribute('data-tilt', '');
       if (!showAll && i >= LIMIT) card.hidden = true;
       const img = safeUrl(c.image), url = safeUrl(c.verify), drive = safeUrl(c.drive);
-      const flag = FLAG_NO.get(c);
       card.innerHTML =
         (img ? `<button class="cert-frame" type="button" aria-label="Enlarge the ${esc(c.title)} certificate"><img src="${esc(img)}" alt="${esc(c.title)} certificate issued by ${esc(plain(c.issuer))}" loading="lazy" decoding="async" width="1600" height="1200"><span class="zoom" aria-hidden="true">Enlarge</span></button>` : '') +
         `<div class="cert-body">
-          <p class="cert-meta"><span class="cat">${esc(CAT_NAMES[c.category] || 'Certificate')}</span>${c.date ? `<span>${esc(c.date)}</span>` : ''}${flag ? `<span class="flagno">${PENNANT}Flag ${flag} on the map</span>` : ''}</p>
+          <p class="cert-meta"><span class="cat">${esc(CAT_NAMES[c.category] || 'Certificate')}</span>${c.date ? `<span>${esc(c.date)}</span>` : ''}</p>
           <h3>${esc(c.title)}</h3>
           <p class="by">${esc(plain(c.issuer))}</p>
           ${c.id ? `<p class="cid">Credential ID <code>${esc(c.id)}</code></p>` : ''}
           <div class="cert-actions">
-            ${drive ? `<a class="btn btn-ink btn-sm" href="${esc(drive)}" target="_blank" rel="noopener noreferrer" aria-label="Verify ${esc(c.title)} on Google Drive (opens in a new tab)">Verify on Google Drive</a>` : ''}
-            ${url ? `<a class="btn btn-line btn-sm" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(c.verifyLabel || 'Verify on issuer site')}</a>` : ''}
+            ${drive ? `<a class="btn btn-solid btn-sm" href="${esc(drive)}" target="_blank" rel="noopener noreferrer" aria-label="Verify ${esc(c.title)} on Google Drive (opens in a new tab)">Verify on Google Drive</a>` : ''}
+            ${url ? `<a class="btn btn-glass btn-sm" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(c.verifyLabel || 'Verify on issuer site')}</a>` : ''}
             ${img ? `<button class="textbtn" type="button" data-view>Enlarge</button>` : ''}
           </div>
         </div>`;
@@ -217,17 +309,16 @@
   const more = $('#certMore'); if (more) more.addEventListener('click', () => { showAll = true; renderCerts(); });
   renderCerts();
 
-  // Map key: jump to that CTF's certificate card
-  $$('.key-list a[data-cert]').forEach(a => a.addEventListener('click', e => {
+  // CTF cards: jump to that competition's certificate
+  $$('.ctf-list a[data-cert]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
     setCertFilter('ctf');
     const card = document.getElementById('cert-' + a.dataset.cert);
     if (!card) { $('#certificates').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); return; }
     card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-    card.classList.add('flash'); setTimeout(() => card.classList.remove('flash'), 2200);
+    card.classList.add('flash'); setTimeout(() => card.classList.remove('flash'), 2400);
     const btn = card.querySelector('.cert-frame'); if (btn) btn.focus({ preventScroll: true });
   }));
-
   /* ---- Terminal ---- */
   const out = $('#termOut'), form = $('#termForm'), input = $('#termInput');
   if (out && form && input) {
@@ -237,7 +328,7 @@
       whatsapp: 'https://wa.me/9779826599812', email: 'mailto:contact@budhasushant.com.np', bugv: 'https://bugv.io/', techaxis: 'https://techaxis.com.np/'
     };
     const link = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(text || href)}</a>`;
-    const SECTIONS = ['about', 'journey', 'experience', 'work', 'skills', 'certificates', 'terminal', 'now', 'contact'];
+    const SECTIONS = ['ctf', 'about', 'journey', 'experience', 'work', 'skills', 'certificates', 'terminal', 'now', 'contact'];
     const XP = [
       ['Sep 2026 – now', 'President, LBEF Entrepreneur Club'], ['current', 'Student Ambassador, BugV'], ['Jun 2026 – now', 'Student Partner, TechAxis'],
       ['Apr 2026 – now', 'Social Media Manager, Leo Club of Samarpan LBEF'], ['Apr – Jul 2026', 'General Member, Code for Change'],
@@ -260,6 +351,7 @@
   <span class="ok">socials</span>      social links
   <span class="ok">open</span> &lt;name&gt;  linkedin · instagram · facebook · whatsapp · email
   <span class="ok">ls</span> / <span class="ok">cd</span> &lt;section&gt;  jump around this page
+  <span class="ok">theme</span>        switch dark / light mode
   <span class="ok">date</span>  <span class="ok">history</span>  <span class="ok">echo</span>  <span class="ok">clear</span>`,
       whoami: () => `<span class="hd">Sushant Budha Chhetri</span>
 Cybersecurity Student · BSc IT in Cyber Security @ APU / APIIT
@@ -315,6 +407,12 @@ Official website for the Nepalgunj IT Students Community, with a member login po
         ? `<span class="ok">[sudo] access granted.</span> Great choice. Reach me at ${link('mailto:contact@budhasushant.com.np?subject=Let%27s%20work%20together', 'contact@budhasushant.com.np')}`
         : `<span class="warn">sushant is not in the sudoers file.</span> This incident will be reported.`,
       echo: args => esc(args.join(' ')),
+      theme: () => {
+        const b = document.getElementById('themeBtn');
+        const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        if (b) setTimeout(() => b.click(), 60);
+        return `<span class="mut">switching to</span> ${next} mode`;
+      },
       open: args => { const k = (args[0] || '').toLowerCase(); return LINKS[k] ? `Open ${esc(k)}: ${link(LINKS[k])}` : `<span class="err">open: unknown target</span> <span class="mut">try: linkedin, instagram, facebook, whatsapp, email</span>`; },
       cd: args => {
         const t = (args[0] || '').replace(/\/$/, '').toLowerCase();
@@ -354,10 +452,30 @@ Welcome. Type <span class="ok">help</span> to see what I can show you.`);
     });
     $('#term').addEventListener('click', e => { if (!e.target.closest('a')) input.focus({ preventScroll: true }); });
     $$('#cmdChips button').forEach(b => b.addEventListener('click', () => { run(b.dataset.cmd); }));
+    // First time the terminal scrolls into view, it types "neofetch" by itself
+    // (skipped if the visitor has already typed something).
+    if ('IntersectionObserver' in window) {
+      const demo = 'neofetch';
+      const to = new IntersectionObserver(es => {
+        if (!es[0].isIntersecting) return;
+        to.disconnect();
+        if (hist.length || input.value) return;
+        if (reduce) { run(demo); return; }
+        let i = 0;
+        const type = () => {
+          if (hist.length || (input.value && input.value !== demo.slice(0, i))) return;
+          if (i < demo.length) { input.value = demo.slice(0, ++i); setTimeout(type, 70 + Math.random() * 60); }
+          else setTimeout(() => { if (input.value === demo) { run(demo); input.value = ''; } }, 350);
+        };
+        setTimeout(type, 500);
+      }, { threshold: .5 });
+      to.observe($('#term'));
+    }
   }
 
+
   /* ---- Work filters ---- */
-  const projects = $$('#work .project'), wbtns = $$('#work .seg button');
+  const projects = $$('#work .proj'), wbtns = $$('#work .seg button');
   wbtns.forEach(btn => btn.addEventListener('click', () => {
     wbtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
     const f = btn.dataset.filter;
@@ -366,7 +484,7 @@ Welcome. Type <span class="ok">help</span> to see what I can show you.`);
 
   /* ---- Active nav link ---- */
   if ('IntersectionObserver' in window) {
-    const links = new Map($$('#nav a').map(a => [a.getAttribute('href').slice(1), a]));
+    const links = new Map($$('#nav a[href^="#"]').map(a => [a.getAttribute('href').slice(1), a]));
     const alias = { experience: 'journey', now: 'terminal' };
     const so = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
