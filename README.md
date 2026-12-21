@@ -9,7 +9,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no tracking.
 index.html                 The whole page
 assets/css/style.css       Styles (dark theme)
 assets/js/main.js          CERTIFICATES list (top of file), terminal, 3D sphere, filters, clock, menu
-assets/certs/              Put your certificate images here (create the folder)
+assets/certs/              Certificate images (JPG, newest first via the "issued" date)
 assets/img/                Put your photo here (sushant.jpg)
 cv/                        Your resume PDF (the Resume buttons download it)
 favicon.svg, og-image.jpg  Tab icon and social share preview
@@ -20,24 +20,30 @@ _headers                   Security headers for Cloudflare Pages / Netlify
 robots.txt, sitemap.xml    For Google
 ```
 
-## Add a certificate (with image + verify link)
+## Add a certificate (JPG image + Google Drive verify link)
 
-1. Save the certificate image (JPG/PNG/WebP, landscape works best) in `assets/certs/`, e.g. `assets/certs/google-play-it-safe.jpg`.
-2. Open `assets/js/main.js`. At the top there is `const CERTIFICATES = [ ... ]`. Add one line per certificate:
+1. Save the certificate as a **JPG** (not PDF) in `assets/certs/`, e.g. `assets/certs/google-play-it-safe.jpg`.
+   Got a PDF? Export page 1 as JPG first. Keep it about 1600px wide and under 400 KB, and remove photo
+   metadata (phone pictures can contain the GPS location where they were taken).
+2. Upload the full-size JPG to the Google Drive folder **Certificate**, then Share → General access →
+   **Anyone with the link** → Viewer, and copy the link. (If it stays "Restricted", visitors see "Request access".)
+3. Open `assets/js/main.js`. At the top there is `const CERTIFICATES = [ ... ]`. Add one entry:
 
 ```js
-{ title: 'Play It Safe: Manage Security Risks', issuer: 'Google · Coursera', date: 'Aug 2025',
+{ title: 'Play It Safe: Manage Security Risks', issuer: 'Google · Coursera', issued: '2025-08-14', date: 'Aug 2025',
   category: 'security', image: 'assets/certs/google-play-it-safe.jpg',
-  verify: 'https://coursera.org/verify/XXXXXXXX', id: 'XXXXXXXX' },
+  drive: 'https://drive.google.com/file/d/XXXXXXXX/view?usp=sharing',
+  verify: 'https://coursera.org/verify/XXXXXXXX', verifyLabel: 'Verify on Coursera', id: 'XXXXXXXX' },
 ```
 
-- `category` is one of `security`, `tech`, `design`, `leadership`, `events`, `general` (filter buttons appear automatically).
-- `verify` is the public verification link (Coursera, Credly, Cisco, TryHackMe, issuer page…). The **Verify** button opens it in a new tab.
-- The whole certificate is shown (never cropped) in a certificate-shaped frame. Landscape images fill it; portrait ones sit centred.
-- Clicking the image enlarges it. **Verify** opens the verification link in a new tab.
+- `issued` (YYYY-MM-DD) sorts the list **newest first** automatically, so you can add entries anywhere in the list.
+- `date` is the text shown on the card (e.g. `05 Dec 2026` or `28–29 May 2026`). Leave it `''` if the certificate has no date.
+- `category` is one of `security`, `ctf`, `tech`, `design`, `leadership`, `events`, `experience`, `general` (filter buttons appear automatically).
+- `drive` is the Google Drive link. Every card shows a **Verify on Google Drive** button for it.
+- `verify` (optional) is the issuer's own verification page (Coursera, Credly, CodexSec…). It adds a second button labelled `verifyLabel`.
+- `id` (optional) is the credential ID printed on the certificate.
+- The whole certificate is shown (never cropped) in a certificate-shaped frame. Clicking the image enlarges it.
 - The first 4 show; the rest appear with "Show all".
-- Have a PDF certificate? Export page 1 as JPG/PNG first (e.g. open it and screenshot, or use an online "PDF to JPG" tool).
-- Best image size: about 1600px wide, under 400 KB (compress at squoosh.app).
 - The counter ("05 Certificates · 01 Event") updates by itself.
 
 ## Put it online (free: GitHub + Cloudflare Pages)
