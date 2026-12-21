@@ -72,6 +72,8 @@ with
 
 ## Other edits
 
+- **After changing `main.js` or `style.css`** (adding a certificate, for example), change the date in `?v=2026-12-21` on their two links in `index.html` (e.g. to today's date). Cloudflare tells browsers to keep these files for 4 hours, so without a new `?v=` visitors keep seeing the old version.
+
 - **Resume:** replace `cv/Sushant-Budha-Chhetri-CV.pdf` (keep the file name).
 - **New role:** copy a `<details class="tile rv">` block in EXPERIENCE; set `data-start` / `data-end` ("present" works). Durations are automatic.
 - **New project:** copy an `<article class="tile w-card rv" data-cat="security|web|design">` block in WORK.
